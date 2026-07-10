@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f2038">
+<title>北海道滑雪行程 2026/12/25 – 2027/1/3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Old+Mincho:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f6fa;          /* 淡雪灰 */
+  --card:#ffffff;        /* 卡片白 */
+  --card-2:#fdf6ec;      /* 晚餐暖紙色 */
+  --lantern:#d97b2a;     /* 燈籠橙 */
+  --lantern-deep:#b45f17;
+  --ink:#243a55;         /* 主文字：深藍墨 */
+  --mist:#5e7288;        /* 次要文字 */
+  --line:#dfe6ef;
+  --ok:#1e8f5a;
+  --radius:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Noto Sans TC',-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
+  font-size:16px;line-height:1.65;
+  padding-bottom:64px;
+}
+a{color:inherit}
+
+/* ---------- 頁首：羊蹄山與飄雪（保留夜空） ---------- */
+header{
+  position:relative;overflow:hidden;
+  padding:44px 20px 0;
+  color:#eef3fa;
+  background:linear-gradient(180deg,#0f2038 0%,#1b3252 100%);
+}
+.eyebrow{
+  color:#f0a35e;font-size:13px;letter-spacing:.35em;
+  text-transform:uppercase;margin-bottom:10px;
+}
+h1{
+  font-family:'Zen Old Mincho',serif;font-weight:900;
+  font-size:clamp(30px,8.5vw,42px);line-height:1.25;letter-spacing:.04em;
+}
+.trip-dates{color:#aabdd6;margin-top:10px;font-size:14.5px}
+.mountain{display:block;width:100%;margin-top:14px}
+.snowfield{position:absolute;inset:0;pointer-events:none}
+.flake{
+  position:absolute;top:-8px;color:#cfe0f2;opacity:.7;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(118vh) translateX(26px);opacity:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .flake{display:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- 導覽膠囊 ---------- */
+nav{
+  position:sticky;top:0;z-index:20;
+  display:flex;gap:8px;overflow-x:auto;
+  padding:12px 16px;
+  background:rgba(243,246,250,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  scrollbar-width:none;
+}
+nav::-webkit-scrollbar{display:none}
+nav a{
+  flex:0 0 auto;font-size:13.5px;color:var(--mist);
+  background:#fff;border:1px solid var(--line);border-radius:99px;
+  padding:5px 13px;text-decoration:none;white-space:nowrap;
+}
+nav a.today-pill{color:#fff;background:var(--lantern);border-color:var(--lantern);font-weight:700}
+
+/* ---------- 日程卡 ---------- */
+main{max-width:560px;margin:0 auto;padding:20px 16px 0}
+.day{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:0 2px 12px rgba(36,58,85,.06);
+  margin-bottom:18px;
+  overflow:hidden;
+  scroll-margin-top:72px;
+}
+.day.is-today{border-color:var(--lantern);box-shadow:0 0 0 1px var(--lantern),0 8px 26px rgba(217,123,42,.16)}
+.day-head{
+  display:flex;align-items:baseline;gap:12px;
+  padding:16px 18px 4px;
+}
+.date{
+  font-family:'Zen Old Mincho',serif;font-weight:900;
+  font-size:26px;letter-spacing:.02em;color:var(--ink);
+}
+.wd{color:var(--mist);font-size:13px}
+.tag{
+  margin-left:auto;font-size:12px;font-weight:700;letter-spacing:.08em;
+  color:var(--lantern-deep);background:#fdf1e3;border:1px solid #f0d5b4;
+  border-radius:99px;padding:2px 10px;white-space:nowrap;
+}
+.tag.ski{color:#2f6396;background:#eaf2fa;border-color:#c4d9ec}
+.day-body{padding:6px 18px 18px}
+.plan{color:var(--ink);font-size:15.5px}
+.plan li{list-style:none;padding-left:20px;position:relative;margin-top:6px}
+.plan li::before{content:"—";position:absolute;left:0;color:var(--lantern)}
+.note{color:var(--mist);font-size:13.5px;margin-top:8px}
+
+/* ---------- 時間軸 ---------- */
+.tl{list-style:none;margin-top:4px}
+.tl li{
+  position:relative;padding:0 0 14px 26px;
+}
+.tl li::before{
+  content:"";position:absolute;left:5px;top:8px;
+  width:9px;height:9px;border-radius:50%;
+  background:#fff;border:2.5px solid var(--lantern);
+}
+.tl li::after{
+  content:"";position:absolute;left:9px;top:20px;bottom:-2px;
+  width:2px;background:#f0d9bc;
+}
+.tl li:last-child{padding-bottom:2px}
+.tl li:last-child::after{display:none}
+.tl .t{
+  display:block;font-weight:700;color:var(--lantern-deep);
+  font-size:14px;letter-spacing:.03em;
+}
+.tl .what{color:var(--ink);font-size:15px}
+.tl .sub{display:block;color:var(--mist);font-size:13px;margin-top:1px}
+
+/* ---------- 晚餐區塊（燈籠） ---------- */
+.dinner{
+  margin-top:14px;background:var(--card-2);
+  border:1px solid #f0ddc2;border-radius:12px;
+  padding:14px 15px 15px;position:relative;
+}
+.dinner::before{
+  content:"";position:absolute;top:16px;left:-1px;width:3px;height:34px;
+  background:var(--lantern);border-radius:0 3px 3px 0;
+  box-shadow:0 0 8px rgba(217,123,42,.45);
+}
+.dinner-label{
+  font-size:12px;letter-spacing:.28em;color:var(--lantern-deep);
+  font-weight:700;margin-bottom:4px;
+}
+.rest-name{
+  font-family:'Zen Old Mincho',serif;font-weight:700;
+  font-size:20px;line-height:1.4;color:var(--ink);
+}
+.rest-sub{color:var(--mist);font-size:13.5px;margin-top:2px}
+.info{margin-top:10px;font-size:14px}
+.info div{display:flex;gap:8px;margin-top:5px}
+.info .k{flex:0 0 auto;color:var(--mist)}
+.info .v{color:var(--ink)}
+.info .v b{color:var(--lantern-deep);font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
+.btn{
+  flex:1 1 calc(50% - 9px);min-width:130px;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  text-decoration:none;font-size:14.5px;font-weight:700;
+  padding:11px 10px;border-radius:10px;
+  background:#fff;border:1px solid #ccd8e5;color:var(--ink);
+}
+.btn:active{transform:scale(.97)}
+.btn.map{background:var(--lantern);border-color:var(--lantern);color:#fff}
+.btn svg{width:17px;height:17px;flex:0 0 auto}
+.pending{
+  border:1.5px dashed var(--lantern);border-radius:12px;
+  margin-top:14px;padding:14px 15px;color:var(--mist);font-size:14px;
+}
+.pending b{color:var(--lantern-deep)}
+
+/* ---------- 行前提醒 ---------- */
+.tips{
+  max-width:560px;margin:6px auto 0;padding:0 16px;
+}
+.tips h2{
+  font-family:'Zen Old Mincho',serif;font-size:20px;font-weight:700;
+  margin:10px 0 10px;letter-spacing:.06em;color:var(--ink);
+}
+.tips ul{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 2px 12px rgba(36,58,85,.06);padding:16px 18px 16px 34px;font-size:14.5px}
+.tips li{margin:7px 0;color:var(--ink)}
+.tips li::marker{color:var(--lantern)}
+footer{
+  text-align:center;color:#93a3b6;font-size:12.5px;
+  margin-top:30px;padding:0 20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="snowfield" id="snow"></div>
+  <p class="eyebrow">HOKKAIDO · RUSUTSU · SAPPORO</p>
+  <h1>北海道滑雪之旅<br>粉雪與晚餐備忘錄</h1>
+  <p class="trip-dates">2026.12.25（五）— 2027.1.3（日）｜台灣 ⇄ 新千歲</p>
+  <svg class="mountain" viewBox="0 0 400 84" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M0 84 L96 30 Q118 14 142 26 L170 10 Q200 -6 230 12 L262 30 L400 84 Z" fill="#1c3049"/>
+    <path d="M150 22 L170 10 Q200 -6 230 12 L246 21 Q225 34 200 26 Q172 36 150 22 Z" fill="#e9f1fa"/>
+    <path d="M0 84 L60 56 L150 84 Z" fill="#16283e"/>
+    <path d="M280 84 L340 52 L400 84 Z" fill="#16283e"/>
+  </svg>
+</header>
+
+<nav id="nav">
+  <a href="#d1225">12/25</a><a href="#d1226">12/26</a><a href="#d1227">12/27</a>
+  <a href="#d1228">12/28</a><a href="#d1229">12/29</a><a href="#d1230">12/30</a>
+  <a href="#d1231">12/31</a><a href="#d0101">1/1</a><a href="#d0102">1/2</a><a href="#d0103">1/3</a>
+</nav>
+
+<main>
+
+  <!-- 12/25 -->
+  <section class="day" id="d1225" data-date="2026-12-25">
+    <div class="day-head"><span class="date">12/25</span><span class="wd">星期五</span><span class="tag">移動日 ✈️</span></div>
+    <div class="day-body">
+      <ul class="tl">
+        <li>
+          <span class="t">07:30　桃園機場報到</span>
+          <span class="what">起飛前 2 小時抵達，掛行李、辦出境</span>
+        </li>
+        <li>
+          <span class="t">09:30　BR116 起飛 ✈️</span>
+          <span class="what">桃園 → 新千歲，飛行約 3.5 小時</span>
+        </li>
+        <li>
+          <span class="t">14:05　抵達新千歲</span>
+          <span class="what">日本時間（時差 +1 小時）</span>
+          <span class="sub">入境審查、領行李約 1 小時，出關與包車司機會合 🚐</span>
+        </li>
+        <li>
+          <span class="t">15:15　包車出發 🚐 新千歲 → 倶知安</span>
+          <span class="what">約 110 km，冬季雪路約 2.5 小時</span>
+          <span class="sub">交給司機開，車上補眠養精神</span>
+        </li>
+        <li>
+          <span class="t">17:45　抵達倶知安：Boom Sports 🏂</span>
+          <span class="what">領取預訂的雪板，約 30 分鐘</span>
+          <span class="sub">⚠️ 店家 18:30 打烊，這站要先去！若入境延誤請先打電話給店家</span>
+        </li>
+        <li>
+          <span class="t">18:15　移動到 Coop 🛒（同在倶知安，車程 3 分鐘）</span>
+          <span class="what">採買早餐、零食、啤酒，約 45 分鐘</span>
+          <span class="sub">超市 21:00 關門，時間充裕</span>
+        </li>
+        <li>
+          <span class="t">19:00　出發 🚐 倶知安 → 留壽都</span>
+          <span class="what">約 35 km，雪路約 45 分鐘</span>
+        </li>
+        <li>
+          <span class="t">19:45　抵達 Rusutsu Lodges，辦理入住 🏨</span>
+          <span class="what">放行李、泡個湯，明天開滑！⛷️</span>
+        </li>
+      </ul>
+      <p class="note">※ 記得事先跟包車司機說好倶知安要停兩站：<b>① Boom Sports 拿雪板 → ② Coop 採買</b>（兩地相距約 800 公尺）。Boom Sports 週五只開到 18:30，時間比較趕，如果班機或入境延誤，先打電話跟店家聯絡。</p>
+      <div class="dinner">
+        <div class="dinner-label">裝備領取 · 第一站</div>
+        <div class="rest-name">Boom Sports 倶知安</div>
+        <div class="rest-sub">雪板店｜倶知安町南1条西1丁目12-2（領取預訂的雪板）⭐ 4.4</div>
+        <div class="info">
+          <div><span class="k">🕙 營業</span><span class="v">週五 10:00 – <b>18:30</b>（週三公休）——當天 17:45 抵達，時間偏緊</span></div>
+          <div><span class="k">📌 備忘</span><span class="v">帶好預訂憑證；若入境或路況延誤，<b>先打電話請店家協助</b></span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=Boom%20Sports%20Kutchan&query_place_id=ChIJI4o7nxy6Cl8RLsMBCX-K__8" target="_blank" rel="noopener">🗺️ Google Map 導航</a>
+          <a class="btn" href="tel:+81136230011">📞 0136-23-0011</a>
+        </div>
+      </div>
+      <div class="dinner">
+        <div class="dinner-label">採買地點 · 第二站</div>
+        <div class="rest-name">コープさっぽろ 倶知安店</div>
+        <div class="rest-sub">Coop Sapporo Kutchan｜超市（同棟有麵包店、ATM）</div>
+        <div class="info">
+          <div><span class="k">🕘 營業</span><span class="v">每日 9:00 – 21:00</span></div>
+          <div><span class="k">📍 地址</span><span class="v">倶知安町北3条西4丁目3-2（屋頂有停車場）</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=%E3%82%B3%E3%83%BC%E3%83%97%E3%81%95%E3%81%A3%E3%81%BD%E3%82%8D%E4%BF%B1%E7%9F%A5%E5%AE%89%E5%BA%97&query_place_id=ChIJyTR-NRq6Cl8RBCgsFK5tzjg" target="_blank" rel="noopener">🗺️ Google Map 導航</a>
+          <a class="btn" href="tel:+81136230123">📞 0136-23-0123</a>
+        </div>
+      </div>
+      <div class="dinner">
+        <div class="dinner-label">住宿 · 12/25 – 1/1（7 晚）</div>
+        <div class="rest-name">Rusutsu Lodges</div>
+        <div class="rest-sub">Pension Lilla Huset｜留壽都村泉川 144（步行可達雪場，附雪具置物室）⭐ 4.3</div>
+        <div class="info">
+          <div><span class="k">📍 位置</span><span class="v">走路就到もくもく家、羊ちゃん、UO-TERU 那條餐廳街，晚餐動線超方便</span></div>
+          <div><span class="k">📌 備忘</span><span class="v">櫃台約 18:00 後可能無人，預計 19:45 抵達，<b>記得先跟旅宿確認晚到入住方式</b>（通常會提供自助入住指引）</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=Rusutsu%20Lodges&query_place_id=ChIJkVyfkg5NdV8RM_NE_9dHoY0" target="_blank" rel="noopener">🗺️ Google Map 導航</a>
+          <a class="btn" href="tel:+81136463676">📞 0136-46-3676</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12/26 -->
+  <section class="day" id="d1226" data-date="2026-12-26">
+    <div class="day-head"><span class="date">12/26</span><span class="wd">星期六</span><span class="tag ski">滑雪 ⛷️ Day 1</span></div>
+    <div class="day-body">
+      <ul class="plan"><li>留壽都滑雪全日</li></ul>
+      <div class="dinner">
+        <div class="dinner-label">晚餐 · 成吉思汗烤肉</div>
+        <div class="rest-name">もくもく家 Mokumokuya</div>
+        <div class="rest-sub">生羊肉燒烤專門店｜留壽都村泉川 24（渡假村步行約 2 分鐘）⭐ 4.9</div>
+        <div class="info">
+          <div><span class="k">🕔 營業</span><span class="v">兩輪制：<b>17:00–19:00</b> ／ <b>19:15–21:30</b>（最後點餐 21:00）</span></div>
+          <div><span class="k">🍽️ 菜單</span><span class="v">基本套餐約 ¥2,300 起，另有羊肉吃到飽（90 分）與喝到飽方案；只賣羊肉，配道產蔬菜與白飯</span></div>
+          <div><span class="k">🗓️ 訂位</span><span class="v"><b style="color:#1e8f5a">✅ 已預約 17:00 場</b>；⚠️ 遲到 15 分鐘視同取消，請準時抵達</span></div>
+          <div><span class="k">💴 付款</span><span class="v"><b>只收現金</b>，記得帶夠日幣</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=%E3%82%82%E3%81%8F%E3%82%82%E3%81%8F%E5%AE%B6%20Rusutsu&query_place_id=ChIJCROHUQBNdV8R-zhpFft8U1o" target="_blank" rel="noopener">🗺️ Google Map 導航</a>
+          <a class="btn" href="https://www.instagram.com/rusutsu.mokumokuya/" target="_blank" rel="noopener">📷 IG 預約 / 公告</a>
+          <a class="btn" href="https://tabelog.com/en/hokkaido/A0106/A010603/1067130/" target="_blank" rel="noopener">📖 Tabelog 菜單評價</a>
+          <a class="btn" href="tel:+818095709164">📞 080-9570-9164</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12/27 -->
+  <section class="day" id="d1227" data-date="2026-12-27">
+    <div class="day-head"><span class="date">12/27</span><span class="wd">星期日</span><span class="tag ski">滑雪 ⛷️ Day 2</span></div>
+    <div class="day-body">
+      <ul class="plan"><li>留壽都滑雪全日</li></ul>
+      <div class="dinner">
+        <div class="dinner-label">晚餐 · 飯店自助餐</div>
+        <div class="rest-name">Oktoberfest オクトーバーフェスト</div>
+        <div class="rest-sub">北海道自助餐｜留壽都渡假村飯店 &amp; 會議中心（North Wing）1F</div>
+        <div class="info">
+          <div><span class="k">🕔 晚餐</span><span class="v">17:00 – 20:30（最後入場前早點到）</span></div>
+          <div><span class="k">🍽️ 內容</span><span class="v">螃蟹、牛排、生魚片、烤羊肉、哈密瓜等北海道食材吃到飽</span></div>
+          <div><span class="k">🗓️ 訂位</span><span class="v"><b>不接受預約</b>，直接排隊入場；旺季可能排 30 分鐘，建議 17:00 開門就去</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=Oktoberfest%20Rusutsu%20Resort&query_place_id=ChIJJ9IEaQ5NdV8RxvH5VVAe3Cc" target="_blank" rel="noopener">🗺️ Google Map 導航</a>
+          <a class="btn" href="https://rusutsu.com/dining/oktoberfest/menu/" target="_blank" rel="noopener">📖 官方菜單</a>
+          <a class="btn" href="https://rusutsu.com/dining/oktoberfest/" target="_blank" rel="noopener">ℹ️ 餐廳介紹</a>
+          <a class="btn" href="tel:+81136463111">📞 0136-46-3111</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12/28 -->
+  <section class="day" id="d1228" data-date="2026-12-28">
+    <div class="day-head"><span class="date">12/28</span><span class="wd">星期一</span><span class="tag ski">滑雪 ⛷️ Day 3</span></div>
+    <div class="day-body">
+      <ul class="plan"><li>留壽都滑雪全日</li></ul>
+      <div class="dinner">
+        <div class="dinner-label">晚餐 · 居酒屋</div>
+        <div class="rest-name">魚輝 UO-TERU</div>
+        <div class="rest-sub">海鮮居酒屋｜留壽都村泉川 24（渡假村步行約 5 分鐘）</div>
+        <div class="info">
+          <div><span class="k">🕔 營業</span><span class="v">約 17:00 開始（依 IG 公告為準）</span></div>
+          <div><span class="k">🍽️ 必點</span><span class="v">和牛壽喜燒、鮪魚刺身、烤扇貝、烤章魚、雞翅</span></div>
+          <div><span class="k">🗓️ 訂位</span><span class="v"><b>用 Instagram 私訊預約</b>，建議提前 1–2 天；有訂位可坐 90 分鐘，沒訂位常被拒</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=UO-TERU%20%E9%AD%9A%E8%BC%9D%20Rusutsu&query_place_id=ChIJ7_uLAWhNdV8RSWT8IzYKKmY" target="_blank" rel="noopener">🗺️ Google Map 導航</a>
+          <a class="btn" href="https://www.instagram.com/uo_teru_rusutsu/" target="_blank" rel="noopener">📷 IG 預約 / 菜單</a>
+          <a class="btn" href="tel:+819055096035">📞 090-5509-6035</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12/29 -->
+  <section class="day" id="d1229" data-date="2026-12-29">
+    <div class="day-head"><span class="date">12/29</span><span class="wd">星期二</span><span class="tag ski">滑雪 ⛷️ Day 4</span></div>
+    <div class="day-body">
+      <ul class="plan"><li>留壽都滑雪全日</li></ul>
+      <div class="dinner">
+        <div class="dinner-label">晚餐 · 火鍋</div>
+        <div class="rest-name">鍋処 羊ちゃん（Yo-chan）</div>
+        <div class="rest-sub">火鍋・成吉思汗烤肉｜留壽都村泉川 24（渡假村步行約 5 分鐘）</div>
+        <div class="info">
+          <div><span class="k">🕔 營業</span><span class="v">17:00 – 22:00</span></div>
+          <div><span class="k">🍽️ 菜單</span><span class="v">石狩鍋・雞肉鍋・起司番茄鍋各約 ¥1,500，螃蟹鍋 ¥2,300；成吉思汗烤羊肉約 ¥1,800–2,200（附白飯）</span></div>
+          <div><span class="k">🗓️ 訂位</span><span class="v"><b>成吉思汗烤肉必須預約</b>（官方線上預約需付訂金），旺季沒訂位會被婉拒，強烈建議提前一週訂</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=%E9%8D%8B%E5%87%A6%E7%BE%8A%E3%81%A1%E3%82%83%E3%82%93%20Rusutsu&query_place_id=ChIJs469kw9NdV8RiWfA0d1sRqs" target="_blank" rel="noopener">🗺️ Google Map 導航</a>
+          <a class="btn" href="https://coubic.com/rusutsu-yochan-yoyaku" target="_blank" rel="noopener">🗓️ 線上訂位</a>
+          <a class="btn" href="https://youtyann.on.omisenomikata.jp/" target="_blank" rel="noopener">📖 店家 / 菜單資訊</a>
+          <a class="btn" href="tel:+819075111221">📞 090-7511-1221</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12/30 -->
+  <section class="day" id="d1230" data-date="2026-12-30">
+    <div class="day-head"><span class="date">12/30</span><span class="wd">星期三</span><span class="tag ski">滑雪 ⛷️ Day 5</span></div>
+    <div class="day-body">
+      <ul class="plan"><li>留壽都滑雪全日</li></ul>
+      <div class="dinner">
+        <div class="dinner-label">晚餐 · 飯店餐廳</div>
+        <div class="rest-name">Pub Cricket パブ クリケット</div>
+        <div class="rest-sub">美式酒吧餐廳｜留壽都渡假村飯店 &amp; 會議中心內</div>
+        <div class="info">
+          <div><span class="k">🕠 晚餐</span><span class="v">17:30 – 21:00（午餐 11:30 – 14:30）</span></div>
+          <div><span class="k">🍽️ 必點</span><span class="v">漢堡（牛肉酪梨堡評價高）、炸魚薯條、烤雞、精釀啤酒；晚上常有現場音樂 🎸</span></div>
+          <div><span class="k">🗓️ 訂位</span><span class="v"><b>不接受預約</b>，直接入店即可</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=Pub%20Cricket%20Rusutsu&query_place_id=ChIJJ9IEaQ5NdV8RQSaIWtU26kE" target="_blank" rel="noopener">🗺️ Google Map 導航</a>
+          <a class="btn" href="https://rusutsu.com/dining/pub-cricket/" target="_blank" rel="noopener">📖 官方頁面 / 菜單</a>
+          <a class="btn" href="tel:+81136463111">📞 0136-46-3111</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12/31 -->
+  <section class="day" id="d1231" data-date="2026-12-31">
+    <div class="day-head"><span class="date">12/31</span><span class="wd">星期四 · 跨年夜</span><span class="tag ski">滑雪 ⛷️ Day 6</span></div>
+    <div class="day-body">
+      <ul class="plan"><li>留壽都滑雪最終日 🎆</li></ul>
+      <div class="dinner">
+        <div class="dinner-label">晚餐 · 成吉思汗烤肉（二訪）</div>
+        <div class="rest-name">もくもく家 Mokumokuya</div>
+        <div class="rest-sub">生羊肉燒烤專門店｜留壽都村泉川 24（渡假村步行約 2 分鐘）⭐ 4.9</div>
+        <div class="info">
+          <div><span class="k">🕔 營業</span><span class="v">兩輪制：<b>17:00–19:00</b> ／ <b>19:15–21:30</b>（最後點餐 21:00）</span></div>
+          <div><span class="k">🗓️ 訂位</span><span class="v"><b style="color:#1e8f5a">✅ 已預約 17:00 場</b>；⚠️ 遲到 15 分鐘視同取消。跨年夜出發前可再跟店家確認營業安排</span></div>
+          <div><span class="k">💴 付款</span><span class="v"><b>只收現金</b></span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=%E3%82%82%E3%81%8F%E3%82%82%E3%81%8F%E5%AE%B6%20Rusutsu&query_place_id=ChIJCROHUQBNdV8R-zhpFft8U1o" target="_blank" rel="noopener">🗺️ Google Map 導航</a>
+          <a class="btn" href="https://www.instagram.com/rusutsu.mokumokuya/" target="_blank" rel="noopener">📷 IG 預約 / 公告</a>
+          <a class="btn" href="tel:+818095709164">📞 080-9570-9164</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1/1 -->
+  <section class="day" id="d0101" data-date="2027-01-01">
+    <div class="day-head"><span class="date">1/1</span><span class="wd">星期五 · 元旦</span><span class="tag">移動日 🚗</span></div>
+    <div class="day-body">
+      <ul class="plan">
+        <li>包車 🚐 留壽都 → 札幌（車程約 2 小時）</li>
+        <li>入住 <b>相鐵 FRESA INN 札幌薄野</b>（1/1–1/2，兩晚）</li>
+        <li>晚餐：尚未決定 🤔</li>
+      </ul>
+      <div class="dinner">
+        <div class="dinner-label">住宿 · 1/1 – 1/2</div>
+        <div class="rest-name">相鉄フレッサイン 札幌すすきの</div>
+        <div class="rest-sub">Sotetsu Fresa Inn Sapporo-Susukino｜中央區南5条西2丁目6-1（地鐵豐水薄野站出口旁）</div>
+        <div class="info">
+          <div><span class="k">📍 位置</span><span class="v">薄野鬧區旁，往狸小路、燒肉グルマンズいとう（南3西3）步行約 5 分鐘</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=Sotetsu%20Fresa%20Inn%20Sapporo-Susukino&query_place_id=ChIJAw9EVMApC18RXUBNUHGiBqo" target="_blank" rel="noopener">🗺️ Google Map 導航</a>
+          <a class="btn" href="tel:+81115202203">📞 011-520-2203</a>
+        </div>
+      </div>
+      <p class="note">※ 元旦當天很多店公休（例如羊ちゃん冬季僅休 1/1），拉麵店、飯店餐廳、狸小路周邊連鎖店比較保險，建議前一天先查好。</p>
+    </div>
+  </section>
+
+  <!-- 1/2 -->
+  <section class="day" id="d0102" data-date="2027-01-02">
+    <div class="day-head"><span class="date">1/2</span><span class="wd">星期六</span><span class="tag">札幌 🏙️</span></div>
+    <div class="day-body">
+      <ul class="plan">
+        <li>早餐：Espresso D Works ☕</li>
+        <li>札幌市區觀光</li>
+      </ul>
+      <div class="dinner">
+        <div class="dinner-label">早餐 · 咖啡廳</div>
+        <div class="rest-name">ESPRESSO D WORKS 札幌</div>
+        <div class="rest-sub">早午餐咖啡廳｜中央區南4条西4丁目1（飯店步行約 6 分鐘）⭐ 4.3</div>
+        <div class="info">
+          <div><span class="k">🕗 營業</span><span class="v">週六 8:00 – 24:00（1/2 為週六；新年期間可能調整，出發前再確認）</span></div>
+          <div><span class="k">🍽️ 必點</span><span class="v">舒芙蕾鬆餅、100 年吐司（One Hundred Toast）、法式吐司、庫克太太三明治</span></div>
+          <div><span class="k">🗓️ 訂位</span><span class="v">早餐不用訂位，但假日排隊人多，<b>建議 8:00 開門就到</b></span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=ESPRESSO%20D%20WORKS%20%E6%9C%AD%E5%B9%8C&query_place_id=ChIJX078xOwpC18Rs105kPq826Q" target="_blank" rel="noopener">🗺️ Google Map 導航</a>
+          <a class="btn" href="tel:+81112053366">📞 011-205-3366</a>
+        </div>
+      </div>
+      <div class="dinner">
+        <div class="dinner-label">晚餐 · 燒肉</div>
+        <div class="rest-name">焼肉 グルマンズいとう</div>
+        <div class="rest-sub">Yakiniku Gurumans Ito｜中央區南3条西3丁目8 克美ビル1F（薄野站步行約 5 分）</div>
+        <div class="info">
+          <div><span class="k">🕔 營業</span><span class="v">週六 17:00 – 翌日 3:00（週三公休；1/2 為週六有營業）</span></div>
+          <div><span class="k">🍽️ 必點</span><span class="v">和牛舌、ランプの芯、上ミノ湯引き、渡り蟹スープ、〆しじみ粥｜預算約 ¥10,000–15,000/人</span></div>
+          <div><span class="k">🗓️ 訂位</span><span class="v"><b>只接受電話預約</b>（無網路訂位），號稱札幌最難訂燒肉店——請盡早打電話！深夜時段較好訂</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=%E7%84%BC%E8%82%89%E3%82%B0%E3%83%AB%E3%83%9E%E3%83%B3%E3%82%BA%E3%81%84%E3%81%A8%E3%81%86&query_place_id=ChIJl1GOtIgpC18RXUgqu2AGNK8" target="_blank" rel="noopener">🗺️ Google Map 導航</a>
+          <a class="btn" href="https://tabelog.com/en/hokkaido/A0101/A010103/1068431/" target="_blank" rel="noopener">📖 Tabelog 菜單評價</a>
+          <a class="btn" href="tel:+81115969029">📞 011-596-9029（訂位）</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1/3 -->
+  <section class="day" id="d0103" data-date="2027-01-03">
+    <div class="day-head"><span class="date">1/3</span><span class="wd">星期日</span><span class="tag">回程 ✈️</span></div>
+    <div class="day-body">
+      <ul class="plan">
+        <li>機場直達巴士 🚌 札幌（薄野）→ 新千歲機場，車程約 70–90 分鐘</li>
+        <li>長榮 <b>BR115</b>：新千歲 <b>15:20</b> 起飛 ✈️ 桃園 <b>19:05</b> 抵達，平安回家 🏠</li>
+      </ul>
+      <p class="note">※ 國際線建議 13:20 前（起飛前 2 小時）到機場。機場巴士在薄野就有站牌、直達國際線航廈，票價約 ¥1,300／人，行李放車廂很方便——冬季路況可能塞車，建議搭 <b>11:00–11:30 從薄野發車</b>的班次比較保險；到機場行李掛好，還能逛伴手禮街和 Royce 巧克力世界。</p>
+    </div>
+  </section>
+
+</main>
+
+<section class="tips">
+  <h2>🏮 行前提醒</h2>
+  <ul>
+    <li><b>もくもく家（12/26・12/31）</b>：✅ 已預約 17:00 場。只收現金，遲到 15 分鐘視同取消，滑完雪記得抓好時間。</li>
+    <li><b>羊ちゃん（12/29）</b>：成吉思汗烤肉完全預約制，線上訂位需付訂金，請提早一週預約。</li>
+    <li><b>UO-TERU（12/28）</b>：透過 Instagram 私訊訂位，提前 1–2 天即可。</li>
+    <li><b>グルマンズいとう（1/2）</b>：只收電話預約，非常難訂，確定行程後越早打越好。</li>
+    <li><b>年末年始（12/31 – 1/3）</b>各店營業時間可能調整，出發前建議再到官網或 Google 確認一次。</li>
+    <li>點「Google Map 導航」按鈕會直接開啟手機的 Google Maps App。</li>
+  </ul>
+</section>
+
+<footer>❄️ 滑雪愉快、吃好吃滿！Have a powder day! ❄️</footer>
+
+<script>
+// 飄雪（尊重「減少動態」設定）
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var box = document.getElementById('snow');
+  for (var i = 0; i < 22; i++){
+    var f = document.createElement('span');
+    f.className = 'flake';
+    f.textContent = '❄';
+    f.style.left = Math.random()*100 + '%';
+    f.style.fontSize = (7 + Math.random()*9) + 'px';
+    f.style.animationDuration = (7 + Math.random()*9) + 's';
+    f.style.animationDelay = (-Math.random()*12) + 's';
+    box.appendChild(f);
+  }
+})();
+
+// 自動標記「今天」的行程卡與導覽膠囊
+(function(){
+  var now = new Date();
+  var today = now.getFullYear() + '-' +
+      String(now.getMonth()+1).padStart(2,'0') + '-' +
+      String(now.getDate()).padStart(2,'0');
+  var card = document.querySelector('.day[data-date="' + today + '"]');
+  if (!card) return;
+  card.classList.add('is-today');
+  var tag = card.querySelector('.tag');
+  if (tag) tag.textContent = '今天 · ' + tag.textContent;
+  var pill = document.querySelector('nav a[href="#' + card.id + '"]');
+  if (pill) pill.classList.add('today-pill');
+})();
+</script>
+</body>
+</html>
