@@ -177,6 +177,15 @@ main{max-width:560px;margin:0 auto;padding:20px 16px 0}
 }
 .pending b{color:var(--lantern-deep)}
 
+/* ---------- 雪場資訊 ---------- */
+.mapimg{width:100%;display:block;border-radius:10px;border:1px solid var(--line)}
+.mapcredit{color:var(--mist);font-size:12px;margin-top:5px;text-align:right}
+.price{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+.price th,.price td{border-bottom:1px solid var(--line);padding:7px 4px;text-align:left;vertical-align:top}
+.price th{color:var(--mist);font-weight:500;white-space:nowrap}
+.price td b{color:var(--lantern-deep)}
+.price tr:last-child th,.price tr:last-child td{border-bottom:none}
+
 /* ---------- 行前提醒 ---------- */
 .tips{
   max-width:560px;margin:6px auto 0;padding:0 16px;
@@ -210,7 +219,7 @@ footer{
 </header>
 
 <nav id="nav">
-  <a href="#d1225">12/25</a><a href="#d1226">12/26</a><a href="#d1227">12/27</a>
+  <a href="#d1225">12/25</a><a href="#resort">⛷️雪場</a><a href="#d1226">12/26</a><a href="#d1227">12/27</a>
   <a href="#d1228">12/28</a><a href="#d1229">12/29</a><a href="#d1230">12/30</a>
   <a href="#d1231">12/31</a><a href="#d0101">1/1</a><a href="#d0102">1/2</a><a href="#d0103">1/3</a>
 </nav>
@@ -298,6 +307,54 @@ footer{
           <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=Rusutsu%20Lodges&query_place_id=ChIJkVyfkg5NdV8RM_NE_9dHoY0" target="_blank" rel="noopener">🗺️ Google Map 導航</a>
           <a class="btn" href="tel:+81136463676">📞 0136-46-3676</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 雪場資訊 -->
+  <section class="day" id="resort">
+    <div class="day-head"><span class="date" style="font-size:22px">留壽都雪場</span><span class="tag ski">RUSUTSU ⛷️</span></div>
+    <div class="day-body">
+      <a href="https://rusutsu.com/zh/trail-map/" target="_blank" rel="noopener">
+        <img class="mapimg" src="https://rusutsu.com/wp-content/uploads/trail-map-winter_en-1.jpg" alt="留壽都雪道圖（點擊看官網大圖）" loading="lazy">
+      </a>
+      <p class="mapcredit">點圖可開官網高清雪道圖｜圖片來源：留壽都度假村官網</p>
+      <div class="btns" style="margin-top:10px">
+        <a class="btn map" href="https://rusutsu.com/zh/trail-map/" target="_blank" rel="noopener">🗺️ 官方雪道圖</a>
+        <a class="btn" href="https://rusutsu.com/zh/lift-and-trail-status/" target="_blank" rel="noopener">🚡 纜車＆雪道運行狀況</a>
+        <a class="btn" href="https://rusutsu.com/zh/snow-and-weather-report/" target="_blank" rel="noopener">🌨️ 積雪・天氣</a>
+        <a class="btn" href="https://rusutsu.com/zh/live-mountain-cams/" target="_blank" rel="noopener">📹 山上即時影像</a>
+      </div>
+
+      <div class="dinner" style="margin-top:16px">
+        <div class="dinner-label">早鳥票 · 最划算 🎟️</div>
+        <div class="rest-name">預售 25 小時券＋5（＝30 小時券）</div>
+        <div class="rest-sub">每年約 11 月初 – 12 月中旬限期發售，網購最便宜</div>
+        <table class="price">
+          <tr><th>成人 (19-64)</th><td><b>¥33,100</b>（網購）／¥34,700 現場</td></tr>
+          <tr><th>長者・青少年</th><td>¥27,700（網購）／¥28,900 現場</td></tr>
+          <tr><th>兒童 (4-12)</th><td>¥16,600（網購）／¥17,400 現場</td></tr>
+        </table>
+        <div class="info">
+          <div><span class="k">💡 划算</span><span class="v">換算每小時約 <b>¥1,103</b>，比現場買 5 小時券（每小時 ¥2,100）<b>省近一半</b></span></div>
+          <div><span class="k">⏱️ 用法</span><span class="v">以 1 小時為單位扣點、<b>可跨天使用</b>：過閘門扣 1 小時，該小時內不限次數進出——你們滑 6 天，平均一天 5 小時剛剛好一張</span></div>
+        </div>
+      </div>
+
+      <div class="dinner">
+        <div class="dinner-label">一般票價（網購價）</div>
+        <div class="rest-name">吊艙・吊椅纜車票</div>
+        <table class="price">
+          <tr><th>5 小時券</th><td>成人 <b>¥10,500</b>（現場 ¥14,000）｜首次過閘門起連續 5 小時</td></tr>
+          <tr><th>1 日券</th><td>成人 <b>¥12,000</b>（現場 ¥16,200）</td></tr>
+          <tr><th>多日券</th><td>2日 ¥23,600・3日 ¥35,400・4日 ¥47,200・5日 ¥59,000（僅櫃檯）</td></tr>
+          <tr><th>夜場券</th><td>¥3,800｜夜滑 16:00–20:00（末班纜車 19:45）</td></tr>
+        </table>
+        <div class="btns">
+          <a class="btn map" href="https://rusutsu.axess.shop/en/" target="_blank" rel="noopener">🎟️ 線上購票</a>
+          <a class="btn" href="https://rusutsu.com/zh/winter-lift-tickets/" target="_blank" rel="noopener">📖 官方票價頁</a>
+        </div>
+        <p class="note">※ 以上為 2025-26 雪季價格。你們是 2026-27 雪季，新票價與早鳥發售日公布後請以官網為準——<b>11 月初記得上官網搶早鳥券！</b>購票需上傳護照等年齡證明，線上買好可在 Pick-up Box 掃 QR code 自助取票。</p>
       </div>
     </div>
   </section>
