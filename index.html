@@ -2383,13 +2383,19 @@ document.querySelectorAll('.lg[data-trip]').forEach(mountLedger);
    busy=true;version++;c.error='';render()
    let i=0
    try{
-     for(const [id,{name,on}] of c.changes){
-       c.pending='正在儲存 '+(++i)+' / '+c.changes.size
-       c.q('small').textContent=c.pending
+     const edits=[...c.changes]
+     const progress=()=>{c.pending='儲存進度 '+i+' / '+edits.length;c.q('small').textContent=c.pending}
+     progress()
+     async function send([id,{name,on}]){
        const body={trip,id,op:on?'set':'del'}
        if(on)body.data={title:c.meal,payer:name,date:c.date,amount:1,cur:'JPY',among:[name],ts:Date.now()}
        try{await fetch(LG_API,{method:'POST',body:JSON.stringify(body),signal:AbortSignal.timeout(25000)})}catch{}
+       i++;progress()
      }
+     for(const entry of edits)if(!entry[1].on)await send(entry)
+     const additions=edits.filter(entry=>entry[1].on)
+     for(let k=0;k<additions.length;k+=3)await Promise.all(additions.slice(k,k+3).map(send))
+     c.pending='正在核對雲端名單…';c.q('small').textContent=c.pending
      rows=await read();reconcile()
      if(c.changes.size)c.error='部分變更尚未同步，請確認勾選內容後再送出。'
      else{c.open=false;c.extra.clear()}
