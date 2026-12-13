@@ -2290,9 +2290,10 @@ document.querySelectorAll('.lg[data-trip]').forEach(mountLedger);
  const trip='meal2027', cards=[]
 
  let rows=[], state='讀取名單中…', busy=false, version=0, loading=false
- const norm=n=>storageName(n.normalize('NFKC').trim().toLowerCase())
+ const mealName=n=>n==='滙宏老婆'||n.toLowerCase()==='nick'?'Nick':n.toLowerCase()==='tony'?'Tony':displayName(n)
+ const norm=n=>mealName(n)==='Nick'?'滙宏老婆':storageName(n.normalize('NFKC').trim().toLowerCase())
  const idFor=(meal,n)=>meal+'_'+Array.from(new TextEncoder().encode(norm(n)),x=>x.toString(16).padStart(2,'0')).join('')
- const people=c=>new Map(rows.filter(r=>r.title===c.meal&&typeof r.payer==='string'&&r.id===idFor(c.meal,r.payer)).map(r=>[r.id,displayName(r.payer)]))
+ const people=c=>new Map(rows.filter(r=>r.title===c.meal&&typeof r.payer==='string'&&r.id===idFor(c.meal,r.payer)).map(r=>[r.id,mealName(r.payer)]))
  for(const el of document.querySelectorAll('[data-meal]')){
    const meal=el.dataset.meal,date=el.closest('[data-date]').dataset.date
    const group=el.closest('.panel').dataset.p.split('-')[0]
@@ -2327,7 +2328,7 @@ document.querySelectorAll('.lg[data-trip]').forEach(mountLedger);
      q('.choices').hidden=!c.open||!!state
      if(c.open&&!state){
        const names=new Map()
-       for(const n of [...LG_DEF[group],...(group==='t2'?['滙宏','滙宏老婆','翊哥老婆']:[]),...cards.filter(x=>x.group===group).flatMap(x=>[...people(x).values()]),...c.extra,...[...changes.values()].map(x=>x.name),...list.values()])names.set(idFor(meal,n),displayName(n))
+       for(const n of [...LG_DEF[group],...(group==='t2'?['滙宏','Nick','翊哥老婆','Tony']:[]),...cards.filter(x=>x.group===group).flatMap(x=>[...people(x).values()]),...c.extra,...[...changes.values()].map(x=>x.name),...list.values()])names.set(idFor(meal,n),mealName(n))
        const grid=q('.names')
        grid.replaceChildren()
        for(const [id,name] of names){
@@ -2439,3 +2440,4 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 </script>
 </body>
 </html>
+
