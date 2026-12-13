@@ -20,7 +20,19 @@ html,body{margin:0}
 body{background:var(--paper);color:var(--ink);font:16px/1.6 'Noto Sans TC',-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-</head>
+<style>
+.mealbox{background:#fff;color:#18394b;border:1px solid #d4e2e7;border-radius:13px;margin-top:14px;padding:13px;text-align:left;font:14px/1.6 system-ui,sans-serif}
+.mealhead,.mealrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mealhead{font-weight:700;font-size:16px}
+.mealhead strong{background:#e4f5ef;color:#106454;border-radius:20px;padding:2px 10px;font-size:14px}
+.roster{margin:7px 0 11px;overflow-wrap:anywhere}
+.mealbox button{font:inherit;font-weight:600;cursor:pointer;border:0;padding:9px 12px;min-height:44px;border-radius:10px;overflow-wrap:anywhere}
+.mealbox .myname{color:#245575;background:#eff5fa}
+.mealbox .join{background:#116b60;color:white;flex:auto}
+.mealbox .signed{background:#fbece5;color:#963e26}
+.mealbox button:disabled{opacity:.6}
+.mealbox small{display:block;margin-top:7px;color:#536877;font-size:12px}
+</style></head>
 <body>
 
 <style>
@@ -284,7 +296,7 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
     <div class="day-head"><span class="date">12/26</span><span class="wd">星期六</span><span class="tag ski">滑雪 ⛷️ Day 1</span></div>
     <div class="day-body">
       <ul class="plan"><li>留壽都滑雪全日</li></ul>
-      <div class="dinner booked">
+      <div class="dinner booked" data-meal="meal01">
         <div class="dinner-label">晚餐 · 成吉思汗烤肉</div>
         <div class="rest-name">もくもく家 Mokumokuya</div>
         <div class="rest-sub">生羊肉燒烤專門店｜留壽都村泉川 24（渡假村步行約 2 分鐘）⭐ 4.9</div>
@@ -308,7 +320,7 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
     <div class="day-head"><span class="date">12/27</span><span class="wd">星期日</span><span class="tag ski">滑雪 ⛷️ Day 2</span></div>
     <div class="day-body">
       <ul class="plan"><li>留壽都滑雪全日</li></ul>
-      <div class="dinner queue">
+      <div class="dinner queue" data-meal="meal02">
         <div class="dinner-label">晚餐 · 飯店自助餐</div>
         <div class="rest-name">Oktoberfest オクトーバーフェスト</div>
         <div class="rest-sub">北海道自助餐｜留壽都渡假村飯店 &amp; 會議中心（North Wing）1F</div>
@@ -331,7 +343,7 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
     <div class="day-head"><span class="date">12/28</span><span class="wd">星期一</span><span class="tag ski">滑雪 ⛷️ Day 3</span></div>
     <div class="day-body">
       <ul class="plan"><li>留壽都滑雪全日</li></ul>
-      <div class="dinner resv">
+      <div class="dinner resv" data-meal="meal03">
         <div class="dinner-label">晚餐 · 和洋料理</div>
         <div class="rest-name">THE RED HOUSE</div>
         <div class="rest-sub">日式＋西式料理、涮涮鍋｜就在 Rusutsu Lodges 裡（留壽都村泉川 144），住處走過去就到 ⭐ 4.2</div>
@@ -354,7 +366,7 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
     <div class="day-head"><span class="date">12/29</span><span class="wd">星期二</span><span class="tag ski">滑雪 ⛷️ Day 4</span></div>
     <div class="day-body">
       <ul class="plan"><li>留壽都滑雪全日</li></ul>
-      <div class="dinner resv">
+      <div class="dinner resv" data-meal="meal04">
         <div class="dinner-label">晚餐 · 火鍋</div>
         <div class="rest-name">鍋処 羊ちゃん（Yo-chan）</div>
         <div class="rest-sub">火鍋・成吉思汗烤肉｜留壽都村泉川 24（渡假村步行約 5 分鐘）</div>
@@ -377,7 +389,7 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
     <div class="day-head"><span class="date">12/30</span><span class="wd">星期三</span><span class="tag ski">滑雪 ⛷️ Day 5</span></div>
     <div class="day-body">
       <ul class="plan"><li>留壽都滑雪全日</li></ul>
-      <div class="dinner queue">
+      <div class="dinner queue" data-meal="meal05">
         <div class="dinner-label">晚餐 · 飯店餐廳</div>
         <div class="rest-name">Pub Cricket パブ クリケット</div>
         <div class="rest-sub">美式酒吧餐廳｜留壽都渡假村飯店 &amp; 會議中心內</div>
@@ -399,7 +411,7 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
     <div class="day-head"><span class="date">12/31</span><span class="wd">星期四 · 跨年夜</span><span class="tag ski">滑雪 ⛷️ Day 6</span></div>
     <div class="day-body">
       <ul class="plan"><li>留壽都滑雪最終日 🎆</li></ul>
-      <div class="dinner booked">
+      <div class="dinner booked" data-meal="meal06">
         <div class="dinner-label">晚餐 · 成吉思汗烤肉（二訪）</div>
         <div class="rest-name">もくもく家 Mokumokuya</div>
         <div class="rest-sub">生羊肉燒烤專門店｜留壽都村泉川 24（渡假村步行約 2 分鐘）⭐ 4.9</div>
@@ -441,7 +453,7 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
         </div>
       </div>
 
-      <div class="dinner booked">
+      <div class="dinner booked" data-meal="meal07">
         <div class="dinner-label">晚餐 · 涮涮鍋吃到飽 🍲</div>
         <div class="rest-name">しゃぶしゃぶ れたす 札幌すすきの店</div>
         <div class="rest-sub">Shabu Shabu Retasu｜一人一鍋涮涮鍋，多種湯底、蔬菜和沾醬自助</div>
@@ -481,7 +493,7 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
         <li>札幌市區觀光</li>
         <li>晚餐 19:00：焼肉 グルマンズいとう（已訂位）🔥</li>
       </ul>
-      <div class="dinner queue">
+      <div class="dinner queue" data-meal="meal08">
         <div class="dinner-label">早餐 · 咖啡廳</div>
         <div class="rest-name">ESPRESSO D WORKS 札幌</div>
         <div class="rest-sub">早午餐咖啡廳｜中央區南4条西4丁目1（飯店步行約 6 分鐘）⭐ 4.3</div>
@@ -510,7 +522,7 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
         </div>
       </div>
 
-      <div class="dinner booked">
+      <div class="dinner booked" data-meal="meal09">
         <div class="dinner-label">晚餐 · 燒肉</div>
         <div class="rest-name">焼肉 グルマンズいとう</div>
         <div class="rest-sub">Yakiniku Gurumans Ito｜中央區南3条西3丁目8 克美ビル1F（薄野站步行約 5 分）</div>
@@ -837,7 +849,7 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
           <span class="sl">🏨 住宿</span><span>山のホテル大瀧（HOTEL OHTAKI）</span>
           <a href="https://www.google.com/maps/search/?api=1&query=HOTEL%20OHTAKI%20%E9%87%8E%E6%B2%A2%E6%B8%A9%E6%B3%89&query_place_id=ChIJFWSspykF9l8RJRxvqWqZ5DY">地圖</a>
         </div>
-        <div class="dinner queue">
+        <div class="dinner queue" data-meal="meal10">
           <div class="dh">🍽 晚餐 · 時間彈性</div>
           <p class="rname">抵達當晚（免訂位備案）</p>
           <p class="rmeta">車程長、到得晚，免訂位好解決：美食村 Food village Kongou（多攤位、營業到 22:00），或超市買好回飯店吃。</p>
@@ -857,11 +869,11 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
         <ul class="plan">
           <li><span class="ic">🎿</span><div>野沢温泉滑雪場<em><br>飯店步行 1 分到長坂纜車</em></div></li>
         </ul>
-        <div class="dinner resv">
-          <div class="dh">🍕 晚餐 · 全員一起</div>
+        <div class="dinner resv" data-meal="meal11">
+          <div class="dh">🍕 晚餐 · 自由參加</div>
           <p class="rname">Gochisou Pizza Bar</p>
           <p class="rmeta">⭐4.7 · 超人氣披薩酒吧，窯烤披薩、生啤、素食披薩選項，還能玩飛鏢，氣氛熱鬧、適合大團　🕔 17:00–22:00（最後點餐 21:00，冬季每天營業）</p>
-          <p class="rmeta"><span class="warn">14 人建議先用 Instagram 私訊 <b>@gochisoupizza</b> 預約整團，也可用 TableCheck 線上訂</span></p>
+          <p class="rmeta"><span class="warn">建議先用 Instagram 私訊 <b>@gochisoupizza</b> 依報名人數預約，也可用 TableCheck 線上訂</span></p>
           <p class="rmeta">📞 電話：<b>+81 50-5806-9354</b></p>
           <div class="tags"><span>窯烤披薩</span><span>生啤</span><span>素食可</span></div>
           <div class="btns">
@@ -883,11 +895,11 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
           <li><span class="ic">🎿</span><div>野沢温泉滑雪場</div></li>
           <li><span class="ic">🥩</span><div>晚上 <b>SUMINOYA</b> 炭火燒肉（見下方）</div></li>
         </ul>
-        <div class="dinner resv">
+        <div class="dinner resv" data-meal="meal12">
           <div class="dh">🥩 晚餐 · 需訂位</div>
           <p class="rname">SUMINOYA YAKINIKU 炭火燒肉</p>
           <p class="rmeta">⭐4.6 · 高品質和牛炭火燒肉，店員多會英文、對外國旅客友善　🕕 傍晚起營業</p>
-          <p class="rmeta"><span class="warn">很熱門、須提早訂（曾有人提前一個月訂）；16 人請及早訂大桌、可能分兩桌</span></p>
+          <p class="rmeta"><span class="warn">很熱門、須提早訂（曾有人提前一個月訂）；請及早訂大桌、可能分兩桌</span></p>
           <p class="rmeta">📞 訂位：<b>+81 70-4172-4581</b></p>
           <div class="tags"><span>和牛燒肉</span><span>英文 OK</span><span>可訂位</span></div>
           <div class="btns">
@@ -906,19 +918,19 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
         <ul class="plan">
           <li><span class="ic">🎿</span><div>野沢温泉滑雪場</div></li>
         </ul>
-        <div class="dinner queue">
+        <div class="dinner queue" data-meal="meal13">
           <div class="dh">🍗 早晚餐 · 排隊制</div>
           <p class="rname">新屋 Atarashiya · 烤雞肉丼</p>
           <p class="rmeta">⭐4.5 · 野沢名店，烤雞肉丼／親子丼／鰻魚飯</p>
           <p class="rmeta">🕓 晚市 <b>16:00–17:30</b>（另有午市 11:00–13:30）</p>
-          <p class="rmeta"><span class="warn">排隊制、不收訂位；16 人建議分批、務必 16:00 前到排隊；⚠️ 週四公休</span></p>
+          <p class="rmeta"><span class="warn">排隊制、不收訂位；建議分批、務必 16:00 前到排隊；⚠️ 週四公休</span></p>
           <p class="rmeta">📞 店家電話：<b>+81 269-85-2044</b></p>
           <div class="tags"><span>烤雞肉丼</span><span>親子丼</span><span>鰻魚飯</span></div>
           <div class="btns">
             <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=Atarashiya%20%E6%96%B0%E5%B1%8B%20Nozawa&query_place_id=ChIJ0b-e1TEF9l8RXf-3inK5Shc">🗺 導航</a>
             <a class="btn menu" href="https://www.google.com/search?q=%E6%96%B0%E5%B1%8B+%E9%87%8E%E6%B2%A2%E6%B8%A9%E6%B3%89+%E7%84%BC%E9%B3%A5%E4%B8%BC+%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC">📖 菜單·評價</a>
           </div>
-          <div class="split queue">
+          <div class="split queue" data-meal="meal14">
             <div class="sh">👥 分流 · 部分人改吃</div>
             <p class="sname">拉麵 Deesuke</p>
             <p class="smeta">⭐4.2 · 雞白湯／味噌拉麵、餃子、炸雞　🕕 18:00–23:00 · 不收訂位、建議早到排隊或先電話問候位</p>
@@ -940,11 +952,11 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
           <li><span class="ic">🎿</span><div>野沢温泉滑雪場</div></li>
           <li><span class="ic">♨️</span><div>晚上泡外湯<em><br>村內 13 處免費外湯</em></div></li>
         </ul>
-        <div class="dinner resv">
-          <div class="dh">🥩 晚餐 · 16人先訂</div>
+        <div class="dinner resv" data-meal="meal15">
+          <div class="dh">🥩 晚餐 · 建議先訂</div>
           <p class="rname">和牛亭 Wagyu-tei</p>
           <p class="rmeta">⭐4.0 · 壽喜燒／涮涮鍋／和牛，套餐附甜點　🕔 17:00–21:30（每天營業）</p>
-          <p class="rmeta">可用 <b>TableCheck 線上訂位</b>；16 人請及早訂（可要求大桌／座敷）</p>
+          <p class="rmeta">可用 <b>TableCheck 線上訂位</b>；請及早訂（可要求大桌／座敷）</p>
           <p class="rmeta">📞 電話：<b>+81 269-85-3010</b></p>
           <div class="tags"><span>和牛壽喜燒</span><span>涮涮鍋</span><span>套餐附甜點</span></div>
           <div class="btns">
@@ -965,11 +977,11 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
           <li><span class="ic">🎿</span><div>野沢温泉滑雪場</div></li>
           <li><span class="ic">🚄</span><div><b>部分成員今日離開</b><em><br>前往東京／返程；其餘續住</em></div></li>
         </ul>
-        <div class="dinner resv">
-          <div class="dh">🍢 晚餐 · 15人可訂位</div>
+        <div class="dinner resv" data-meal="meal16">
+          <div class="dh">🍢 晚餐 · 可訂位</div>
           <p class="rname">堺 Sakai（居酒屋）</p>
           <p class="rmeta">⭐4.4 · 串燒、鹽烤雞翅、炸雞、地酒多；曾接待 14 人團體　🕕 18:00–21:30（每天營業）</p>
-          <p class="rmeta"><b>15 人請提早電話訂位</b>（老闆英文簡單可通、無訂金）</p>
+          <p class="rmeta"><b>請提早電話訂位</b>（老闆英文簡單可通、無訂金）</p>
           <p class="rmeta">📞 訂位：<b>+81 269-85-2177</b></p>
           <div class="tags"><span>團體可（需早訂）</span><span>鹽烤雞翅</span><span>信州地酒</span></div>
           <div class="btns">
@@ -991,7 +1003,7 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
           <li><span class="ic">🚄</span><div><b>部分人 今日回東京</b><em><br>野沢温泉 →（接駁）飯山駅 → 北陸新幹線 → 東京／上野</em></div></li>
         </ul>
         <div class="note">🔀 分流提醒：1/21、1/22 陸續有人搭新幹線回東京；留野沢者最後一晚在此，隔日 23 號回上野。</div>
-        <div class="dinner queue">
+        <div class="dinner queue" data-meal="meal17">
           <div class="dh">🥟 晚餐 · 送別夜（留野沢者）</div>
           <p class="rname">万福 Banpuku</p>
           <p class="rmeta">⭐4.9 · 老夫婦經營的地方料理，餃子、炒魷魚、拉麵／蕎麥，¥1,000–2,000　🕕 18:00–20:00（冬季營業）</p>
@@ -1002,7 +1014,7 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
             <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=Banpuku%20Nozawa&query_place_id=ChIJnVwGO7sF9l8RSap0DyEVnHk">🗺 導航</a>
             <a class="btn book" href="tel:+81269853578">📞 電話</a>
           </div>
-          <div class="split resv">
+          <div class="split resv" data-meal="meal18">
             <div class="sh">👥 分流 · 部分人改吃</div>
             <p class="sname">Sooyu Restaurant</p>
             <p class="smeta">⭐4.6 · 信州牛涮涮鍋／火鍋，僅 4 桌　🕕 18:00–22:00（週三公休）· 用 Facebook Messenger 或電話先訂</p>
@@ -1011,7 +1023,7 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
               <a class="btn menu" href="tel:+818034517155">📞 訂位</a>
             </div>
           </div>
-          <div class="split resv">
+          <div class="split resv" data-meal="meal19">
             <div class="sh">🔁 備案 · 訂不到／人多時</div>
             <p class="sname">NEO BAR</p>
             <p class="smeta">⭐4.7 · 長坂坡旁 après-ski bar &amp; grill，炸雞、pizza、焗飯、日本威士忌，窗景對雪坡　🕕 傍晚起</p>
@@ -1039,7 +1051,7 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
           <span class="sl">🏨 住宿</span><span>MONday Premium 上野御徒町</span>
           <a href="https://www.google.com/maps/search/?api=1&query=hotel%20MONday%20Premium%20Ueno%20Okachimachi&query_place_id=ChIJffc5D6GOGGARyW5oxAQvPGg">地圖</a>
         </div>
-        <div class="dinner resv">
+        <div class="dinner resv" data-meal="meal20">
           <div class="dh">🍖 晚餐 · 燒肉</div>
           <p class="rname">房家 Yakiniku Bouya Hormone-kan — Ueno No.2</p>
           <p class="rmeta">⭐ 4.9 · 上野和牛燒肉名店（2 号店）</p>
@@ -2263,6 +2275,79 @@ function mountLedger(box){
   });
 }
 document.querySelectorAll('.lg[data-trip]').forEach(mountLedger);
+;(function signup(){
+ const trip='meal2027', key='myDiningName', cards=[]
+ let who=recall(key)||'', rows=[], state='讀取名單中…', busy=false, version=0, loading=false
+ const norm=n=>n.normalize('NFKC').trim().toLowerCase()
+ const idFor=(meal,n)=>meal+'_'+Array.from(new TextEncoder().encode(norm(n)),x=>x.toString(16).padStart(2,'0')).join('')
+ for(const el of document.querySelectorAll('[data-meal]')){
+   const meal=el.dataset.meal, date=el.closest('[data-date]').dataset.date
+   const box=document.createElement('div')
+   box.className='mealbox'
+   box.innerHTML='<div class="mealhead">一起吃飯 <strong></strong></div><div class="roster"></div><div class="mealrow"><button type="button" class="myname"></button><button type="button" class="join"></button></div><small role="status"></small>'
+   el.insertBefore(box,el.querySelector(':scope > .split'))
+   const [name,btn]=box.querySelectorAll('button')
+   const c={meal,date,box,name,btn}
+   cards.push(c)
+   name.onclick=()=>{
+     const input=prompt('輸入自己的暱稱，所有看得到行程的人都會看到。請避免同名，改名不會移除舊報名。',who)
+     if(input===null)return
+     const n=input.trim().replace(/\s+/g,' ')
+     if(!n||n.length>24||/^[=+@-]/.test(n))return alert('請輸入 1～24 字的暱稱，開頭請用文字或數字。')
+     who=n;store(key,n);render()
+   }
+   btn.onclick=()=>change(c)
+ }
+ function render(){
+   for(const c of cards){
+     const {meal,box,name,btn}=c
+     const people=new Map(rows.filter(r=>r.title===meal&&typeof r.payer==='string'&&r.id===idFor(meal,r.payer)).map(r=>[r.id,r.payer]))
+     c.joined=people.has(idFor(meal,who))
+     box.querySelector('strong').textContent=state?'—':people.size+' 人參加'
+     box.querySelector('.roster').textContent=state||(people.size?[...people.values()].join('、'):'還沒有人報名')
+     name.textContent=who?'我是 '+who+' ✎':'設定我的暱稱'
+     name.disabled=busy
+     btn.textContent=state?'重新整理':c.joined?'取消參加':'我要參加'
+     btn.disabled=busy||state==='讀取名單中…'
+     btn.classList.toggle('signed',c.joined)
+     box.querySelector('small').textContent=c.pending?'正在確認名單…':c.error||'團員都看得到名單 · 報名不會更改訂位'
+   }
+ }
+ async function read(){
+   const res=await fetch(LG_API+'?trip='+trip+'&t='+Date.now(),{signal:AbortSignal.timeout(20000)})
+   const j=await res.json()
+   if(!res.ok||!Array.isArray(j.items))throw Error()
+   return j.items
+ }
+ async function refresh(){
+   if(loading||busy)return
+   loading=true
+   const v=++version
+   try{const data=await read();if(v===version){rows=data;state='';cards.forEach(c=>c.error='')}}
+   catch{if(v===version)state='暫時無法取得名單'}
+   finally{loading=false;render()}
+ }
+ async function change(c){
+   if(busy)return
+   if(state)return refresh()
+   if(!who)return c.name.click()
+   const {meal,date,joined}=c,id=idFor(meal,who)
+   if(joined&&!confirm('確定取消「'+who+'」這一餐的報名？'))return
+   busy=c.pending=true;version++;c.error='';render()
+   try{
+     const body={trip,id,op:joined?'del':'set'}
+     if(!joined)body.data={title:meal,payer:who,date,amount:1,cur:'JPY',among:[who],ts:Date.now()}
+     const res=await fetch(LG_API,{method:'POST',body:JSON.stringify(body),signal:AbortSignal.timeout(25000)})
+     if(!res.ok)throw Error()
+     rows=await read()
+     if(rows.some(r=>r.id===id)===joined)throw Error()
+   }catch{state='請重新整理確認名單';c.error='暫時無法確認這次操作'}
+   finally{busy=c.pending=false;render()}
+ }
+ render();refresh()
+ setInterval(()=>{if(!document.hidden)refresh()},30000)
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
+})();
 
 // 今天：標記行程卡，並打開所在的旅程
 const now = new Date();
