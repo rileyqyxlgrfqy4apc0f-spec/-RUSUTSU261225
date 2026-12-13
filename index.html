@@ -29,7 +29,16 @@ body{background:var(--paper);color:var(--ink);font:16px/1.6 'Noto Sans TC',-appl
 .mealbox button{font:inherit;font-weight:600;cursor:pointer;border:0;padding:9px 12px;min-height:44px;border-radius:10px;overflow-wrap:anywhere}
 .mealbox .myname{color:#245575;background:#eff5fa}
 .mealbox .join{background:#116b60;color:white;flex:auto}
-.mealbox .signed{background:#fbece5;color:#963e26}
+
+.mealbox .edit{width:100%}
+.mealbox [hidden]{display:none!important}
+.mealbox .names{display:grid;grid-template-columns:repeat(auto-fit,minmax(102px,1fr));gap:6px;margin:10px 0}
+.mealbox label{display:flex;align-items:center;gap:6px;padding:9px 6px;border-radius:9px;background:#f3f6fa;overflow-wrap:anywhere;cursor:pointer}
+.mealbox label:has(:checked){background:#dff4ec;color:#105648}
+.mealbox input[type=checkbox]{width:18px;height:18px;accent-color:#116b60;flex:none}
+.mealbox form input{flex:1;min-width:110px;width:100%;padding:10px;border:1px solid #bdcfd9;border-radius:9px;font-size:16px}
+.mealbox .delta{margin:10px 0;color:#415e70;overflow-wrap:anywhere}
+
 .mealbox button:disabled{opacity:.6}
 .mealbox small{display:block;margin-top:7px;color:#536877;font-size:12px}
 </style></head>
@@ -2276,41 +2285,69 @@ function mountLedger(box){
 }
 document.querySelectorAll('.lg[data-trip]').forEach(mountLedger);
 ;(function signup(){
- const trip='meal2027', key='myDiningName', cards=[]
- let who=recall(key)||'', rows=[], state='讀取名單中…', busy=false, version=0, loading=false
+ const trip='meal2027', cards=[]
+
+ let rows=[], state='讀取名單中…', busy=false, version=0, loading=false
  const norm=n=>n.normalize('NFKC').trim().toLowerCase()
  const idFor=(meal,n)=>meal+'_'+Array.from(new TextEncoder().encode(norm(n)),x=>x.toString(16).padStart(2,'0')).join('')
+ const people=c=>new Map(rows.filter(r=>r.title===c.meal&&typeof r.payer==='string'&&r.id===idFor(c.meal,r.payer)).map(r=>[r.id,r.payer]))
  for(const el of document.querySelectorAll('[data-meal]')){
-   const meal=el.dataset.meal, date=el.closest('[data-date]').dataset.date
+   const meal=el.dataset.meal,date=el.closest('[data-date]').dataset.date
+   const group=el.closest('.panel').dataset.p.split('-')[0]
    const box=document.createElement('div')
    box.className='mealbox'
-   box.innerHTML='<div class="mealhead">一起吃飯 <strong></strong></div><div class="roster"></div><div class="mealrow"><button type="button" class="myname"></button><button type="button" class="join"></button></div><small role="status"></small>'
+   box.innerHTML='<div class="mealhead">一起吃飯 <strong></strong></div><div class="roster"></div><button type="button" class="join edit">我要參加／幫忙報名</button><div class="choices" hidden><b>選擇參加的人（可複選）</b><div class="names"></div><form class="mealrow"><input maxlength="24" placeholder="輸入其他人的暱稱" aria-label="其他人的暱稱" required><button class="myname" type="submit">＋ 加入勾選</button></form><div class="delta"></div><div class="mealrow"><button type="button" class="myname back">放棄變更</button><button type="button" class="join save">確認報名</button></div></div><small role="status"></small>'
    el.insertBefore(box,el.querySelector(':scope > .split'))
-   const [name,btn]=box.querySelectorAll('button')
-   const c={meal,date,box,name,btn}
+   const q=k=>box.querySelector(k)
+   const c={meal,date,group,box,q,changes:new Map(),extra:new Set(),open:false}
    cards.push(c)
-   name.onclick=()=>{
-     const input=prompt('輸入自己的暱稱，所有看得到行程的人都會看到。請避免同名，改名不會移除舊報名。',who)
-     if(input===null)return
-     const n=input.trim().replace(/\s+/g,' ')
-     if(!n||n.length>24||/^[=+@-]/.test(n))return alert('請輸入 1～24 字的暱稱，開頭請用文字或數字。')
-     who=n;store(key,n);render()
+   q('.edit').onclick=()=>{if(state)return refresh();c.open=true;c.error='';render()}
+   q('.back').onclick=()=>{c.open=false;c.changes.clear();c.extra.clear();c.error='';render()}
+   q('.save').onclick=()=>change(c)
+   q('form').onsubmit=e=>{
+     e.preventDefault()
+     const input=q('form input'),n=input.value.trim().replace(/\s+/g,' ')
+     if(!n||/^[=+@-]/.test(n))return alert('請輸入暱稱，開頭請用文字或數字。')
+     const id=idFor(meal,n)
+     c.extra.add(n)
+     if(people(c).has(id))c.changes.delete(id)
+     else c.changes.set(id,{name:n,on:true})
+     input.value='';render()
    }
-   btn.onclick=()=>change(c)
  }
  function render(){
    for(const c of cards){
-     const {meal,box,name,btn}=c
-     const people=new Map(rows.filter(r=>r.title===meal&&typeof r.payer==='string'&&r.id===idFor(meal,r.payer)).map(r=>[r.id,r.payer]))
-     c.joined=people.has(idFor(meal,who))
-     box.querySelector('strong').textContent=state?'—':people.size+' 人參加'
-     box.querySelector('.roster').textContent=state||(people.size?[...people.values()].join('、'):'還沒有人報名')
-     name.textContent=who?'我是 '+who+' ✎':'設定我的暱稱'
-     name.disabled=busy
-     btn.textContent=state?'重新整理':c.joined?'取消參加':'我要參加'
-     btn.disabled=busy||state==='讀取名單中…'
-     btn.classList.toggle('signed',c.joined)
-     box.querySelector('small').textContent=c.pending?'正在確認名單…':c.error||'團員都看得到名單 · 報名不會更改訂位'
+     const {meal,q,box,changes,group}=c,list=people(c)
+     q('strong').textContent=state?'—':list.size+' 人參加'
+     q('.roster').textContent=state||([...list.values()].join('、')||'還沒有人報名')
+     q('.edit').hidden=c.open&&!state
+     q('.edit').textContent=state?'重新整理':list.size?'報名／修改名單':'我要參加／幫忙報名'
+     q('.choices').hidden=!c.open||!!state
+     if(c.open&&!state){
+       const names=new Map()
+       for(const n of [...LG_DEF[group],...(group==='t2'?['滙宏','滙宏老婆','翊哥老婆']:[]),...cards.filter(x=>x.group===group).flatMap(x=>[...people(x).values()]),...c.extra,...[...changes.values()].map(x=>x.name),...list.values()])names.set(idFor(meal,n),n)
+       const grid=q('.names')
+       grid.replaceChildren()
+       for(const [id,name] of names){
+         const label=document.createElement('label'),input=document.createElement('input')
+         input.type='checkbox';input.checked=changes.get(id)?.on??list.has(id)
+         input.onchange=()=>{
+           if(input.checked===people(c).has(id))changes.delete(id)
+           else changes.set(id,{name,on:input.checked})
+           render();grid.children[[...names.keys()].indexOf(id)]?.firstChild.focus({preventScroll:true})
+         }
+         label.append(input,name);grid.append(label)
+       }
+       const summary=[]
+       for(const on of [true,false]){
+         const selected=[...changes.values()].filter(x=>x.on===on).map(x=>x.name)
+         if(selected.length)summary.push((on?'新增：':'取消：')+selected.join('、'))
+       }
+       q('.delta').textContent=summary.join(' ／ ')||'勾選即可報名，取消勾選即可退出。'
+     }
+     box.querySelectorAll('input,button').forEach(x=>x.disabled=busy||state==='讀取名單中…')
+     q('.save').disabled=busy||!changes.size
+     q('small').textContent=c.pending||c.error||'團員都能查看及修改名單 · 報名不會更改訂位'
    }
  }
  async function read(){
@@ -2323,26 +2360,38 @@ document.querySelectorAll('.lg[data-trip]').forEach(mountLedger);
    if(loading||busy)return
    loading=true
    const v=++version
-   try{const data=await read();if(v===version){rows=data;state='';cards.forEach(c=>c.error='')}}
+   try{const data=await read();if(v===version){rows=data;state='';reconcile()}}
    catch{if(v===version)state='暫時無法取得名單'}
    finally{loading=false;render()}
  }
+
+ function reconcile(){
+   for(const c of cards){
+     const list=people(c)
+     for(const [id,x] of c.changes)if(list.has(id)===x.on)c.changes.delete(id)
+     if(!c.changes.size)c.error=''
+   }
+ }
  async function change(c){
-   if(busy)return
-   if(state)return refresh()
-   if(!who)return c.name.click()
-   const {meal,date,joined}=c,id=idFor(meal,who)
-   if(joined&&!confirm('確定取消「'+who+'」這一餐的報名？'))return
-   busy=c.pending=true;version++;c.error='';render()
+   if(busy||state||!c.changes.size)return
+   if(c.q('form input').value.trim())return alert('請先將輸入的暱稱加入勾選，或清空輸入欄。')
+   const remove=[...c.changes.values()].filter(x=>!x.on).map(x=>x.name)
+   if(remove.length&&!confirm('確定取消以下團員的報名？\n'+remove.join('、')))return
+   busy=true;version++;c.error='';render()
+   let i=0
    try{
-     const body={trip,id,op:joined?'del':'set'}
-     if(!joined)body.data={title:meal,payer:who,date,amount:1,cur:'JPY',among:[who],ts:Date.now()}
-     const res=await fetch(LG_API,{method:'POST',body:JSON.stringify(body),signal:AbortSignal.timeout(25000)})
-     if(!res.ok)throw Error()
-     rows=await read()
-     if(rows.some(r=>r.id===id)===joined)throw Error()
+     for(const [id,{name,on}] of c.changes){
+       c.pending='正在儲存 '+(++i)+' / '+c.changes.size
+       c.q('small').textContent=c.pending
+       const body={trip,id,op:on?'set':'del'}
+       if(on)body.data={title:c.meal,payer:name,date:c.date,amount:1,cur:'JPY',among:[name],ts:Date.now()}
+       try{await fetch(LG_API,{method:'POST',body:JSON.stringify(body),signal:AbortSignal.timeout(25000)})}catch{}
+     }
+     rows=await read();reconcile()
+     if(c.changes.size)c.error='部分變更尚未同步，請確認勾選內容後再送出。'
+     else{c.open=false;c.extra.clear()}
    }catch{state='請重新整理確認名單';c.error='暫時無法確認這次操作'}
-   finally{busy=c.pending=false;render()}
+   finally{busy=false;c.pending='';render()}
  }
  render();refresh()
  setInterval(()=>{if(!document.hidden)refresh()},30000)
