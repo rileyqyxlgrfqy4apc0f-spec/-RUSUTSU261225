@@ -55,6 +55,12 @@ body{background:var(--paper);color:var(--ink);font:16px/1.6 'Noto Sans TC',-appl
 .nz-cost span,.nz-cost small{font-size:13px;color:#475e70}
 .nz-cost small{display:block}
 .nz-cost a{color:#245575;white-space:nowrap;text-underline-offset:3px}
+</style><style>
+[data-meal=meal15] .roster{white-space:pre-line;line-height:1.85}
+[data-meal=meal15] .names{grid-template-columns:1fr}
+.mealbox .courseRow{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.mealbox .courseRow label{flex:1;min-width:88px}
+.mealbox .courseRow select{flex:3;min-width:0;max-width:100%;width:205px;border:1px solid #85b6a9;background:white;border-radius:9px;color:#164a44;font-size:16px;padding:8px 2px;min-height:44px}
 </style></head>
 <body>
 
@@ -936,20 +942,21 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
         <p class="tagline">滑完和牛炭火燒肉</p>
         <ul class="plan">
           <li><span class="ic">🎿</span><div>野沢温泉滑雪場</div></li>
-          <li><span class="ic">🥩</span><div>晚上 <b>SUMINOYA</b> 炭火燒肉（見下方）</div></li>
+          <li><span class="ic">🍲</span><div>晚餐 <b>和牛亭</b> · 報名時請先選套餐</div></li>
         </ul>
-        <div class="dinner resv" data-meal="meal12">
-          <div class="dh">🥩 晚餐 · 需訂位</div>
-          <p class="rname">SUMINOYA YAKINIKU 炭火燒肉</p>
-          <div class="nz-cost"><b>每人約 ¥7,500</b> <span>約 NT$1,575</span><small>燒肉平均預算，依肉品和份量調整 · <a href="https://www.tablecheck.com/en/suminoya-yakiniku" target="_blank" rel="noopener">價格參考 ↗</a></small></div>
-          <p class="rmeta">⭐4.6 · 高品質和牛炭火燒肉，店員多會英文、對外國旅客友善　🕕 傍晚起營業</p>
-          <p class="rmeta"><span class="warn">可用 TableCheck 線上訂位，團體用餐建議提早預約，可能分桌。</span></p>
-          <p class="rmeta">📞 訂位：<b>+81 70-4172-4581</b></p>
-          <div class="tags"><span>和牛燒肉</span><span>英文 OK</span><span>可訂位</span></div>
+        <div class="dinner resv" data-meal="meal15">
+          <div class="dh">🍲 晚餐 · 待訂位</div>
+          <p class="rname">和牛亭 Wagyu-tei</p>
+          <div class="nz-cost"><b>每人約 ¥4,000～9,000</b> <span>約 NT$840～1,890</span><small>壽喜燒、涮涮鍋同價，含稅 · <a href="https://www.tablecheck.com/ja/shops/wagyutei/reserve" target="_blank" rel="noopener">價格參考 ↗</a></small></div>
+          <p class="rmeta"><b>訂位前請每人選一份套餐</b>，先選壽喜燒或涮涮鍋，再挑等級。<br>高級｜信州 A5 和牛 ¥9,000（約 NT$1,890）<br>優質｜日本牛 ¥6,500（約 NT$1,365）<br>標準｜進口牛 ¥4,000（約 NT$840）<br>素食｜不含肉 ¥4,000（約 NT$840）</p>
+          <p class="rmeta">牛肉套餐每份 150 g。各套餐附兩道前菜、蔬菜、菇類、豆腐及烏龍麵。<br>可預訂時段 17:00～20:00，TableCheck 需信用卡預授權。團內選餐後仍須另行訂位。</p>
+          <p class="rmeta">可用 <b>TableCheck 線上訂位</b>，17 人以上請電話或電郵洽詢。</p>
+          <p class="rmeta">📞 電話：<b>+81 269-85-4349</b></p>
+          <div class="tags"><span>和牛壽喜燒</span><span>涮涮鍋</span><span>預先選餐</span></div>
           <div class="btns">
-            <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=SUMINOYA%20YAKINIKU%20Nozawa&query_place_id=ChIJfRMj6bwF9l8RBAEmJhF3mcY">🗺 導航</a>
-            <a class="btn book" href="https://www.tablecheck.com/zh-TW/suminoya-yakiniku/reserve/landing" target="_blank" rel="noopener">📅 TableCheck 線上訂位</a>
-            <a class="btn menu" href="tel:+817041724581">📞 電話訂位</a>
+            <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=Wagyu-tei%20%E5%92%8C%E7%89%9B%E4%BA%AD%20Nozawa&query_place_id=ChIJv2adkS4F9l8Rjlkdr79Q8Hk">🗺 導航</a>
+            <a class="btn book" href="https://www.tablecheck.com/zh-TW/shops/wagyutei/reserve" target="_blank" rel="noopener">📅 TableCheck 線上訂位</a>
+            <a class="btn menu" href="tel:+81269854349">📞 電話訂位</a>
           </div>
         </div>
       </div>
@@ -997,20 +1004,21 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
         <h3>滑雪 Day 4</h3>
         <ul class="plan">
           <li><span class="ic">🎿</span><div>野沢温泉滑雪場</div></li>
+          <li><span class="ic">🥩</span><div>晚餐 <b>SUMINOYA</b> 炭火燒肉（由 1/18 改至 1/20，待訂位）</div></li>
           <li><span class="ic">♨️</span><div>晚上泡外湯<em><br>村內 13 處免費外湯</em></div></li>
         </ul>
-        <div class="dinner resv" data-meal="meal15">
-          <div class="dh">🥩 晚餐 · 建議先訂</div>
-          <p class="rname">和牛亭 Wagyu-tei</p>
-          <div class="nz-cost"><b>每人約 ¥4,000～9,000</b> <span>約 NT$840～1,890</span><small>壽喜燒或涮涮鍋套餐，標準 ¥4,000、黑毛和牛 ¥6,500、信州黑毛和牛 ¥9,000 · <a href="https://www.tablecheck.com/ja/shops/wagyutei/reserve" target="_blank" rel="noopener">價格參考 ↗</a></small></div>
-          <p class="rmeta">⭐4.0 · 壽喜燒／涮涮鍋／和牛，套餐附甜點　🕔 17:00–21:30（每天營業）</p>
-          <p class="rmeta">可用 <b>TableCheck 線上訂位</b>，17 人以上請電話或電郵洽詢。</p>
-          <p class="rmeta">📞 電話：<b>+81 269-85-4349</b></p>
-          <div class="tags"><span>和牛壽喜燒</span><span>涮涮鍋</span><span>套餐附甜點</span></div>
+        <div class="dinner resv" data-meal="meal12">
+          <div class="dh">🥩 晚餐 · 需訂位</div>
+          <p class="rname">SUMINOYA YAKINIKU 炭火燒肉</p>
+          <div class="nz-cost"><b>每人約 ¥7,500</b> <span>約 NT$1,575</span><small>燒肉平均預算，依肉品和份量調整 · <a href="https://www.tablecheck.com/en/suminoya-yakiniku" target="_blank" rel="noopener">價格參考 ↗</a></small></div>
+          <p class="rmeta">⭐4.6 · 高品質和牛炭火燒肉，店員多會英文、對外國旅客友善　🕕 傍晚起營業</p>
+          <p class="rmeta"><span class="warn">可用 TableCheck 線上訂位，團體用餐建議提早預約，可能分桌。</span></p>
+          <p class="rmeta">📞 訂位：<b>+81 70-4172-4581</b></p>
+          <div class="tags"><span>和牛燒肉</span><span>英文 OK</span><span>可訂位</span></div>
           <div class="btns">
-            <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=Wagyu-tei%20%E5%92%8C%E7%89%9B%E4%BA%AD%20Nozawa&query_place_id=ChIJv2adkS4F9l8Rjlkdr79Q8Hk">🗺 導航</a>
-            <a class="btn book" href="https://www.tablecheck.com/zh-TW/shops/wagyutei/reserve" target="_blank" rel="noopener">📅 TableCheck 線上訂位</a>
-            <a class="btn menu" href="tel:+81269854349">📞 電話訂位</a>
+            <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=SUMINOYA%20YAKINIKU%20Nozawa&query_place_id=ChIJfRMj6bwF9l8RBAEmJhF3mcY">🗺 導航</a>
+            <a class="btn book" href="https://www.tablecheck.com/zh-TW/suminoya-yakiniku/reserve/landing" target="_blank" rel="noopener">📅 TableCheck 線上訂位</a>
+            <a class="btn menu" href="tel:+817041724581">📞 電話訂位</a>
           </div>
         </div>
       </div>
@@ -2339,6 +2347,9 @@ document.querySelectorAll('.lg[data-trip]').forEach(mountLedger);
  const mealName=n=>n==='滙宏老婆'||n.toLowerCase()==='nick'?'Nick':n.toLowerCase()==='tony'?'Tony':displayName(n)
  const norm=n=>mealName(n)==='Nick'?'滙宏老婆':storageName(n.normalize('NFKC').trim().toLowerCase())
  const idFor=(meal,n)=>meal+'_'+Array.from(new TextEncoder().encode(norm(n)),x=>x.toString(16).padStart(2,'0')).join('')
+ const courses=new Map()
+ for(const pot of ['壽喜燒','涮涮鍋'])for(const [tier,price] of [['高級',9000],['優質',6500],['標準',4000],['素食',4000]])courses.set(pot+' '+tier,price)
+ const saved=id=>{const value=rows.find(r=>r.id===id&&r.title==='meal15')?.among?.[1];return courses.has(value)?value:''}
  const people=c=>new Map(rows.filter(r=>r.title===c.meal&&typeof r.payer==='string'&&r.id===idFor(c.meal,r.payer)).map(r=>[r.id,mealName(r.payer)]))
  for(const el of document.querySelectorAll('[data-meal]')){
    const meal=el.dataset.meal,date=el.closest('[data-date]').dataset.date
@@ -2369,6 +2380,17 @@ document.querySelectorAll('.lg[data-trip]').forEach(mountLedger);
      const {meal,q,box,changes,group}=c,list=people(c)
      q('strong').textContent=state?'—':list.size+' 人參加'
      q('.roster').textContent=state||([...list.values()].join('、')||'還沒有人報名')
+     if(meal==='meal15'&&!state&&list.size){
+       const byCourse=new Map()
+       let total=0
+       for(const [id,name] of list){
+         const choice=saved(id)||'待選套餐'
+         if(!byCourse.has(choice))byCourse.set(choice,[])
+         byCourse.get(choice).push(name)
+         total+=courses.get(choice)||0
+       }
+       q('.roster').textContent=[...byCourse].map(([k,v])=>k+' × '+v.length+'　'+v.join('、')).join('\n')+'\n已選餐費合計 ¥'+total.toLocaleString('en-US')
+     }
      q('.edit').hidden=c.open&&!state
      q('.edit').textContent=state?'重新整理':list.size?'報名／修改名單':'我要參加／幫忙報名'
      q('.choices').hidden=!c.open||!!state
@@ -2385,17 +2407,34 @@ document.querySelectorAll('.lg[data-trip]').forEach(mountLedger);
            else changes.set(id,{name,on:input.checked})
            render();grid.children[[...names.keys()].indexOf(id)]?.firstChild.focus({preventScroll:true})
          }
-         label.append(input,name);grid.append(label)
+         label.append(input,name)
+         if(meal!=='meal15'){grid.append(label);continue}
+         const row=document.createElement('div')
+         row.className='courseRow';row.append(label);grid.append(row)
+         if(!input.checked)continue
+         const select=document.createElement('select')
+         select.setAttribute('aria-label',name+' 的和牛亭套餐')
+         select.add(new Option('請選套餐',''))
+         for(const [key,price] of courses)select.add(new Option(key+' ¥'+price.toLocaleString('en-US'),key))
+         select.value=changes.get(id)?.course??saved(id)
+         select.onchange=()=>{
+           if(list.has(id)&&select.value===saved(id))changes.delete(id)
+           else changes.set(id,{name,on:true,course:select.value})
+           render()
+         }
+         row.append(select)
        }
        const summary=[]
        for(const on of [true,false]){
          const selected=[...changes.values()].filter(x=>x.on===on).map(x=>x.name)
-         if(selected.length)summary.push((on?'新增：':'取消：')+selected.join('、'))
+         if(selected.length)summary.push((on?'報名／修改：':'取消：')+selected.join('、'))
        }
        q('.delta').textContent=summary.join(' ／ ')||'勾選即可報名，取消勾選即可退出。'
      }
-     box.querySelectorAll('input,button').forEach(x=>x.disabled=busy||state==='讀取名單中…')
-     q('.save').disabled=busy||!changes.size
+     box.querySelectorAll('input,button,select').forEach(x=>x.disabled=busy||state==='讀取名單中…')
+     const missing=meal==='meal15'&&[...changes.values()].some(x=>x.on&&!courses.has(x.course))
+     if(missing)q('.delta').textContent='請為本次報名的每位團員選擇套餐。'
+     q('.save').disabled=busy||!changes.size||missing
      q('small').textContent=c.pending||c.error||'團員都能查看及修改名單 · 報名不會更改訂位'
    }
  }
@@ -2406,7 +2445,7 @@ document.querySelectorAll('.lg[data-trip]').forEach(mountLedger);
    return j.items
  }
  async function refresh(){
-   if(loading||busy)return
+   if(loading||busy||document.activeElement?.matches?.('.courseRow select'))return
    loading=true
    const v=++version
    try{const data=await read();if(v===version){rows=data;state='';reconcile()}}
@@ -2417,7 +2456,7 @@ document.querySelectorAll('.lg[data-trip]').forEach(mountLedger);
  function reconcile(){
    for(const c of cards){
      const list=people(c)
-     for(const [id,x] of c.changes)if(list.has(id)===x.on)c.changes.delete(id)
+     for(const [id,x] of c.changes)if(list.has(id)===x.on&&(c.meal!=='meal15'||!x.on||(x.course&&saved(id)===x.course)))c.changes.delete(id)
      if(!c.changes.size)c.error=''
    }
  }
@@ -2432,9 +2471,9 @@ document.querySelectorAll('.lg[data-trip]').forEach(mountLedger);
      const edits=[...c.changes]
      const progress=()=>{c.pending='儲存進度 '+i+' / '+edits.length;c.q('small').textContent=c.pending}
      progress()
-     async function send([id,{name,on}]){
+     async function send([id,{name,on,course}]){
        const body={trip,id,op:on?'set':'del'}
-       if(on)body.data={title:c.meal,payer:name,date:c.date,amount:1,cur:'JPY',among:[name],ts:Date.now()}
+       if(on)body.data={title:c.meal,payer:name,date:c.date,amount:1,cur:'JPY',among:course?[name,course]:[name],ts:Date.now()}
        try{await fetch(LG_API,{method:'POST',body:JSON.stringify(body),signal:AbortSignal.timeout(25000)})}catch{}
        i++;progress()
      }
