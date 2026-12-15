@@ -41,6 +41,20 @@ body{background:var(--paper);color:var(--ink);font:16px/1.6 'Noto Sans TC',-appl
 
 .mealbox button:disabled{opacity:.6}
 .mealbox small{display:block;margin-top:7px;color:#536877;font-size:12px}
+</style><style>
+.meal-budget{margin-top:14px;background:#fff;border:1px solid #d1dfe7;border-radius:14px;padding:14px;color:#18394b;font-size:15px;line-height:1.65}
+.meal-budget summary{cursor:pointer;font-weight:700;font-size:16px}
+.meal-budget div{border-top:1px solid #dae4eb;margin:10px 0;padding-top:10px}
+.meal-budget a{color:#245575;font-weight:700;text-underline-offset:3px}
+.meal-budget b{display:block;color:#116b60;font-variant-numeric:tabular-nums}
+.meal-budget small{font-weight:400;margin-left:5px}
+.meal-budget p{margin:4px 0;color:#536877;font-size:13px}
+</style><style>
+.nz-cost{margin:9px 0;padding:9px 12px;background:#ffffffdb;border-radius:10px;color:#125e56;font-size:15px;line-height:1.6;font-variant-numeric:tabular-nums}
+.nz-cost b,.nz-cost span{display:inline-block;white-space:nowrap;margin-right:6px}
+.nz-cost span,.nz-cost small{font-size:13px;color:#475e70}
+.nz-cost small{display:block}
+.nz-cost a{color:#245575;white-space:nowrap;text-underline-offset:3px}
 </style></head>
 <body>
 
@@ -367,6 +381,15 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
           <a class="btn" href="https://www.tablecheck.com/theredhouse" target="_blank" rel="noopener">🗓️ TableCheck 訂位</a>
         </div>
       </div>
+    <details class="meal-budget" open>
+<summary>其他晚餐選擇 · 每人預算</summary>
+<p>12/28 成人晚餐，不含另點酒水。台幣以 ¥1 ≈ NT$0.21 估算。</p>
+<div><a href="https://rusutsu.com/dining/kakashi/menu/" target="_blank" rel="noopener">かかし｜北海道居酒屋 ↗</a><b>約 ¥3,000～5,000 <small>約 NT$630～1,050</small></b><p>多人分食生魚片、串燒和熱菜的估算。現場排隊。</p></div>
+<div><a href="https://rusutsu.com/dining/kanten/menu/" target="_blank" rel="noopener">歡天｜中華料理 ↗</a><b>¥8,000 <small>約 NT$1,680</small></b><p>琥珀套餐。12/29 起改供宮廷套餐。</p></div>
+<div><a href="https://rusutsu.com/dining/sekkatei/menu/" target="_blank" rel="noopener">雪花亭｜涮涮鍋 ↗</a><b>¥10,890 <small>約 NT$2,287</small></b><p>成人套餐，含手卷、刺身及配菜，加點另計。</p></div>
+<div><a href="https://rusutsu.com/dining/belle-vue/menu/" target="_blank" rel="noopener">Belle Vue｜牛排與海鮮 ↗</a><b>¥25,410 <small>約 NT$5,336</small></b><p>成人招牌套餐，含魚料理、和牛菲力及甜點。</p></div>
+<p>點店名看官方菜單。以上為備選，價格與供應以店家當日公告為準。</p>
+</details>
     </div>
   </section>
 
@@ -390,6 +413,15 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
           <a class="btn" href="https://youtyann.on.omisenomikata.jp/" target="_blank" rel="noopener">📖 店家 / 菜單資訊</a>
         </div>
       </div>
+    <details class="meal-budget" open>
+<summary>其他晚餐選擇 · 每人預算</summary>
+<p>12/29 成人晚餐，不含另點酒水。台幣以 ¥1 ≈ NT$0.21 估算。</p>
+<div><a href="https://rusutsu.com/dining/kakashi/menu/" target="_blank" rel="noopener">かかし｜北海道居酒屋 ↗</a><b>約 ¥3,000～5,000 <small>約 NT$630～1,050</small></b><p>多人分食生魚片、串燒和熱菜的估算。現場排隊。</p></div>
+<div><a href="https://rusutsu.com/dining/kanten/menu/" target="_blank" rel="noopener">歡天｜中華料理 ↗</a><b>¥12,000 <small>約 NT$2,520</small></b><p>宮廷套餐。12/29～1/3 暫停供應琥珀套餐。</p></div>
+<div><a href="https://rusutsu.com/dining/sekkatei/menu/" target="_blank" rel="noopener">雪花亭｜涮涮鍋 ↗</a><b>¥10,890 <small>約 NT$2,287</small></b><p>成人套餐，含手卷、刺身及配菜，加點另計。</p></div>
+<div><a href="https://rusutsu.com/dining/belle-vue/menu/" target="_blank" rel="noopener">Belle Vue｜牛排與海鮮 ↗</a><b>¥25,410 <small>約 NT$5,336</small></b><p>成人招牌套餐，含魚料理、和牛菲力及甜點。</p></div>
+<p>點店名看官方菜單。以上為備選，價格與供應以店家當日公告為準。</p>
+</details>
     </div>
   </section>
 
@@ -790,7 +822,7 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
 <section class="panel" data-p="t2-flights">
   <div class="wrapx">
     <div class="who" data-who-row><span class="who-l">誰的航班</span><button class="who-b" data-person="小黑" aria-selected="false">小黑</button><button class="who-b" data-person="品妏" aria-selected="false">品妏</button><button class="who-b" data-person="社長" aria-selected="false">社長</button><button class="relock" hidden>🔒 重新上鎖</button></div>
-    <p class="intro">野沢温泉滑雪團（16 人）。成田進出，中間包車上山、新幹線回上野。</p>
+    <p class="intro">野沢温泉滑雪團（16 人）。成田進出，中間包車上山、新幹線回上野。<br>餐費為每位成人的晚餐預算，另點酒水另計。台幣以 ¥1 ≈ NT$0.21 換算，實際價格以店家當日菜單為準。</p>
     <div class="fset" data-who="小黑">
     <div class="fl">
       <div class="fl-top"><span class="fl-tag">去程 · 2027/01/16（六）</span><span class="fl-no">星宇 JX800</span></div>
@@ -861,6 +893,7 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
         <div class="dinner queue" data-meal="meal10">
           <div class="dh">🍽 晚餐 · 時間彈性</div>
           <p class="rname">抵達當晚（免訂位備案）</p>
+          <div class="nz-cost"><b>每人約 ¥1,000～2,000</b> <span>約 NT$210～420</span><small>美食村攤位簡餐 · <a href="https://es.restaurantguru.com/Food-village-Kongou-Nozawaonsen" target="_blank" rel="noopener">價格參考 ↗</a></small></div>
           <p class="rmeta">車程長、到得晚，免訂位好解決：美食村 Food village Kongou（多攤位、營業到 22:00），或超市買好回飯店吃。</p>
           <div class="btns">
             <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=Food%20village%20Kongou%20Nozawa&query_place_id=ChIJx-t2f-0F9l8RlAOw6oV14aE">🗺 美食村導航</a>
@@ -881,6 +914,7 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
         <div class="dinner booked" data-meal="meal11">
           <div class="dh">🍕 晚餐 · 19:45</div>
           <p class="rname">Gochisou Pizza Bar</p>
+          <div class="nz-cost"><b>每人約 ¥2,000～3,500</b> <span>約 NT$420～735</span><small>披薩與小菜分食 · <a href="https://www.nozawaholidays.com/restaurant/gochisou-pizza/" target="_blank" rel="noopener">價格參考 ↗</a></small></div>
           <p class="rmeta">⭐4.7 · 超人氣披薩酒吧，窯烤披薩、生啤、素食披薩選項，還能玩飛鏢，氣氛熱鬧、適合大團　🕔 17:00–22:00（最後點餐 21:00，冬季每天營業）</p>
           <p class="rmeta"><strong style="color:#17704a">已訂位 19:45</strong></p>
           <p class="rmeta">📞 電話：<b>+81 50-5806-9354</b></p>
@@ -907,6 +941,7 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
         <div class="dinner resv" data-meal="meal12">
           <div class="dh">🥩 晚餐 · 需訂位</div>
           <p class="rname">SUMINOYA YAKINIKU 炭火燒肉</p>
+          <div class="nz-cost"><b>每人約 ¥7,500</b> <span>約 NT$1,575</span><small>燒肉平均預算，依肉品和份量調整 · <a href="https://www.tablecheck.com/en/suminoya-yakiniku" target="_blank" rel="noopener">價格參考 ↗</a></small></div>
           <p class="rmeta">⭐4.6 · 高品質和牛炭火燒肉，店員多會英文、對外國旅客友善　🕕 傍晚起營業</p>
           <p class="rmeta"><span class="warn">可用 TableCheck 線上訂位，團體用餐建議提早預約，可能分桌。</span></p>
           <p class="rmeta">📞 訂位：<b>+81 70-4172-4581</b></p>
@@ -931,6 +966,7 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
         <div class="dinner queue" data-meal="meal13">
           <div class="dh">🍗 早晚餐 · 排隊制</div>
           <p class="rname">新屋 Atarashiya · 烤雞肉丼</p>
+          <div class="nz-cost"><b>每人約 ¥1,000～1,500</b> <span>約 NT$210～315</span><small>以烤雞肉丼估算，鰻魚飯另計 · <a href="https://tabelog.com/nagano/A2001/A200105/20001363/" target="_blank" rel="noopener">價格參考 ↗</a></small></div>
           <p class="rmeta">⭐4.5 · 野沢名店，烤雞肉丼／親子丼／鰻魚飯</p>
           <p class="rmeta">🕓 晚市 <b>16:00–17:30</b>（另有午市 11:00–13:30）</p>
           <p class="rmeta"><span class="warn">排隊制、不收訂位；建議分批、務必 16:00 前到排隊；⚠️ 週四公休</span></p>
@@ -943,6 +979,7 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
           <div class="split queue" data-meal="meal14">
             <div class="sh">👥 分流 · 部分人改吃</div>
             <p class="sname">拉麵 Deesuke</p>
+          <div class="nz-cost"><b>每人約 ¥1,000～2,000</b> <span>約 NT$210～420</span><small>拉麵與小菜 · <a href="https://www.staynozawa.com/venues/deesuke" target="_blank" rel="noopener">價格參考 ↗</a></small></div>
             <p class="smeta">⭐4.2 · 雞白湯／味噌拉麵、餃子、炸雞　🕕 18:00–23:00 · 不收訂位、建議早到排隊或先電話問候位</p>
             <div class="btns">
               <a class="btn menu" href="https://www.google.com/maps/search/?api=1&query=Deesuke%20ramen%20Nozawa&query_place_id=ChIJn0QhXC4F9l8RvbBAHNF7Db4">🗺 導航</a>
@@ -965,6 +1002,7 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
         <div class="dinner resv" data-meal="meal15">
           <div class="dh">🥩 晚餐 · 建議先訂</div>
           <p class="rname">和牛亭 Wagyu-tei</p>
+          <div class="nz-cost"><b>每人約 ¥4,000～9,000</b> <span>約 NT$840～1,890</span><small>壽喜燒或涮涮鍋套餐，標準 ¥4,000、黑毛和牛 ¥6,500、信州黑毛和牛 ¥9,000 · <a href="https://www.tablecheck.com/ja/shops/wagyutei/reserve" target="_blank" rel="noopener">價格參考 ↗</a></small></div>
           <p class="rmeta">⭐4.0 · 壽喜燒／涮涮鍋／和牛，套餐附甜點　🕔 17:00–21:30（每天營業）</p>
           <p class="rmeta">可用 <b>TableCheck 線上訂位</b>，17 人以上請電話或電郵洽詢。</p>
           <p class="rmeta">📞 電話：<b>+81 269-85-4349</b></p>
@@ -989,6 +1027,7 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
         <div class="dinner resv" data-meal="meal16">
           <div class="dh">🍢 晚餐 · 可訂位</div>
           <p class="rname">堺 Sakai（居酒屋）</p>
+          <div class="nz-cost"><b>每人約 ¥3,000～4,000</b> <span>約 NT$630～840</span><small>串燒與居酒屋料理分食 · <a href="https://www.nozawaholidays.com/news/restaurant-day-sakai/" target="_blank" rel="noopener">價格參考 ↗</a></small></div>
           <p class="rmeta">⭐4.4 · 串燒、鹽烤雞翅、炸雞、地酒多；曾接待 14 人團體　🕕 18:00–21:30（每天營業）</p>
           <p class="rmeta"><b>請提早電話訂位</b>（老闆英文簡單可通、無訂金）</p>
           <p class="rmeta">📞 訂位：<b>+81 269-85-2177</b></p>
@@ -1015,7 +1054,8 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
         <div class="dinner queue" data-meal="meal17">
           <div class="dh">🥟 晚餐 · 送別夜（留野沢者）</div>
           <p class="rname">万福 Banpuku</p>
-          <p class="rmeta">⭐4.9 · 老夫婦經營的地方料理，餃子、炒魷魚、拉麵／蕎麥，¥1,000–2,000　🕕 18:00–20:00（冬季營業）</p>
+          <div class="nz-cost"><b>每人約 ¥1,000～3,000</b> <span>約 NT$210～630</span><small>簡餐至多人分食，依加點份量調整 · <a href="https://restaurantguru.jp/Banpuku-Nozawaonsen" target="_blank" rel="noopener">價格參考 ↗</a></small></div>
+          <p class="rmeta">⭐4.9 · 老夫婦經營的地方料理，餃子、炒魷魚、拉麵／蕎麥　🕕 18:00–20:00（冬季營業）</p>
           <p class="rmeta"><span class="warn">座位很少、不收訂位；建議 17:55 前到排隊，可能需分批或等候</span></p>
           <p class="rmeta">📞 電話：<b>+81 269-85-3578</b></p>
           <div class="tags"><span>手工餃子</span><span>炒魷魚</span><span>拉麵蕎麥</span></div>
@@ -1026,6 +1066,7 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
           <div class="split resv" data-meal="meal18">
             <div class="sh">👥 分流 · 部分人改吃</div>
             <p class="sname">Sooyu Restaurant</p>
+          <div class="nz-cost"><b>每人約 ¥3,500～5,500</b> <span>約 NT$735～1,155</span><small>以火鍋和配菜抓預算 · <a href="https://www.nozawaholidays.com/restaurant/sooyu/" target="_blank" rel="noopener">價格參考 ↗</a></small></div>
             <p class="smeta">⭐4.6 · 信州牛涮涮鍋／火鍋，僅 4 桌　🕕 18:00–22:00（週三公休）· 用 Facebook Messenger 或電話先訂</p>
             <div class="btns">
               <a class="btn menu" href="https://www.google.com/maps/search/?api=1&query=Sooyu%20Restaurant%20Nozawa&query_place_id=ChIJ-7RjHS8F9l8RzH7fOl-PJBw">🗺 導航</a>
@@ -1035,6 +1076,7 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
           <div class="split resv" data-meal="meal19">
             <div class="sh">🔁 備案 · 訂不到／人多時</div>
             <p class="sname">NEO BAR</p>
+          <div class="nz-cost"><b>每人約 ¥2,000～3,500</b> <span>約 NT$420～735</span><small>以披薩、炸雞等分食估算，預付金另見訂位說明 · <a href="https://www.nozawaholidays.com/restaurant/neo-bar/" target="_blank" rel="noopener">價格參考 ↗</a></small></div>
             <p class="smeta"><b>只接受 TableCheck 訂位</b>，電話僅供洽詢。8 人以上每人須預付 ¥1,500。</p>
             <p class="smeta">⭐4.7 · 長坂坡旁 après-ski bar &amp; grill，炸雞、pizza、焗飯、日本威士忌，窗景對雪坡　🕕 傍晚起</p>
             <div class="btns">
@@ -1065,6 +1107,7 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
         <div class="dinner resv" data-meal="meal20">
           <div class="dh">🍖 晚餐 · 燒肉</div>
           <p class="rname">房家 Yakiniku Bouya Hormone-kan — Ueno No.2</p>
+          <div class="nz-cost"><b>每人約 ¥6,000～8,000</b> <span>約 NT$1,260～1,680</span><small>上野六丁目 2 號店晚餐，參考食客回報 · <a href="https://tabelog.com/tokyo/A1311/A131101/13306972/" target="_blank" rel="noopener">價格參考 ↗</a></small></div>
           <p class="rmeta">⭐ 4.9 · 上野和牛燒肉名店（2 号店）</p>
           <p class="rmeta">🕔 <b>週六營業 12:00 – 23:15</b>（1/23 為週六）· 平日 17:00–23:15</p>
           <p class="rmeta">📞 訂位：<b>+81 50-1724-7912</b>　2～8 人可線上訂位，1 人或 9 人以上請聯絡店家。</p>
@@ -1117,7 +1160,7 @@ footer{text-align:center;color:#93a3b6;font-size:12.5px;padding:10px 20px 50px}
       <a class="ibtn" href="https://www.google.com/maps/search/?api=1&query=Nozawa%20Onsen%20Snow%20Resort%20%E9%87%8E%E6%B2%A2%E6%B8%A9%E6%B3%89%E3%82%B9%E3%82%AD%E3%83%BC%E5%A0%B4">📍 導航</a>
     </div>
     <h4 class="isub">🗺 雪道圖 <small>點圖放大，再點可放大細節</small></h4>
-    <div class="tmapwrap"><img class="tmap" src="nozawa-map.jpg" alt="野沢温泉スキー場 雪道圖" loading="lazy"><span class="tmaphint">🔍 點圖放大</span></div>
+    <div class="tmapwrap"><img class="tmap" src="https://raw.githubusercontent.com/rileyqyxlgrfqy4apc0f-spec/nozawa/main/nozawa-map.jpg" alt="野沢温泉スキー場 雪道圖" loading="lazy"><span class="tmaphint">🔍 點圖放大</span></div>
 
     <h4 class="isub">🎟 纜車券價格 <small>2026-27 常規價（2026/12/19–2027/3/28）</small></h4>
     <table class="ptable">
